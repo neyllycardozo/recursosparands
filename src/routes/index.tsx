@@ -10,9 +10,6 @@ import { openCookieSettings } from "@/components/site/CookieBanner";
 import { products, INSTAGRAM_URL } from "@/data/catalog";
 import { track } from "@/lib/leads";
 import { cn } from "@/lib/utils";
-import turismoLogo from "@/assets/turismo-logo-red-transparent.asset.json";
-import avatar from "@/assets/avatar-transparent.asset.json";
-import recursosLogo from "@/assets/recursos-logo-transparent.asset.json";
 
 const TITLE = "Recursos para NDs · Herramientas para una vida que funcione contigo";
 const DESC = "Recursos digitales prácticos para personas neurodivergentes: organización, energía social, sobrecarga sensorial, rutinas y viajes. Un proyecto de Turismo para NDs.";
@@ -47,7 +44,7 @@ function Index() {
       <header className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur">
         <div className="site-shell flex items-center justify-between gap-4 py-3">
           <Link to="/" aria-label="Recursos para NDs, inicio" className="shrink-0">
-            <img src={recursosLogo.url} alt="Recursos para NDs" width={262} height={149} className="h-11 w-auto" />
+            <img src="/assets/recursos-logo-transparent.png" alt="Recursos para NDs" width={262} height={149} className="h-11 w-auto" />
           </Link>
           <nav aria-label="Principal" className="hidden items-center gap-8 text-sm font-semibold md:flex">
             <Link to="/" hash="recursos" className="hover:text-primary">Recursos</Link>
@@ -79,7 +76,7 @@ function Index() {
           <div className="relative rounded-3xl border border-border bg-card p-8">
             <div aria-hidden className="absolute inset-10 rounded-full border border-border" />
             <div aria-hidden className="absolute inset-16 rounded-full bg-accent/60" />
-            <img src={avatar.url} alt="" aria-hidden className="relative mx-auto h-auto w-56 sm:w-72" />
+            <img src="/assets/avatar-transparent.png" alt="" aria-hidden className="relative mx-auto h-auto w-56 sm:w-72" />
             <span className="eyebrow absolute bottom-6 left-6 rounded-md border border-border bg-background/70 px-3 py-1.5">A tu manera</span>
           </div>
         </div>
@@ -152,7 +149,7 @@ function Index() {
           <div className="relative z-20 mx-auto max-w-3xl px-5 text-center">
             <h2 id="about-title" className="font-display flex flex-col items-center justify-center gap-5 text-4xl sm:text-5xl">
               <span>Un proyecto que nace de</span>
-              <img src={turismoLogo.url} alt="Turismo para NDs" loading="lazy" className="block h-24 w-auto max-w-full sm:h-32" />
+              <img src="/assets/turismo-logo-red-transparent.png" alt="Turismo para NDs" loading="lazy" className="block h-24 w-auto max-w-full sm:h-32" />
             </h2>
             <div className="mx-auto mt-8 max-w-2xl space-y-4 text-center text-lg">
               <p>Recursos para NDs surge de Turismo para NDs, un proyecto de divulgación sobre neurodivergencia y accesibilidad que busca explorar formas de hacer que las experiencias cotidianas sean más accesibles.</p>
