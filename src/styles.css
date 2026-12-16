@@ -1,0 +1,196 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Anton", Impact, "Arial Narrow", sans-serif;
+  --font-hand: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-brand-red-dark: var(--brand-red-dark);
+  --color-brand-red: var(--brand-red);
+  --color-brand-orange-dark: var(--brand-orange-dark);
+  --color-brand-orange: var(--brand-orange);
+  --color-brand-amber: var(--brand-amber);
+  --color-brand-yellow: var(--brand-yellow);
+  --color-brand-green-dark: var(--brand-green-dark);
+  --color-brand-green: var(--brand-green);
+  --color-brand-navy: var(--brand-navy);
+  --color-brand-blue: var(--brand-blue);
+  --color-brand-purple-dark: var(--brand-purple-dark);
+  --color-brand-purple: var(--brand-purple);
+  --color-brand-green-logo: var(--brand-green-logo);
+  --color-brand-red-logo: var(--brand-red-logo);
+  --color-cream: var(--cream);
+  --color-paper: var(--paper);
+  --color-cool-highlight: var(--cool-highlight);
+  --color-eyebrow: var(--eyebrow);
+  --shadow-sticker: var(--shadow-sticker-value);
+  --shadow-card: var(--shadow-card-value);
+}
+
+:root {
+  --radius: 1rem;
+
+  /* Brand palette (Turismo para NDs) */
+  --brand-red-dark: oklch(0.4 0.16 27); /* #990000 */
+  --brand-red: oklch(0.47 0.18 27); /* #ae1010 */
+  --brand-orange-dark: oklch(0.56 0.17 45); /* #c85103 */
+  --brand-orange: oklch(0.64 0.17 47); /* #dd6212 */
+  --brand-amber: oklch(0.79 0.17 75); /* #ffad03 */
+  --brand-yellow: oklch(0.85 0.17 90); /* #ffc700 */
+  --brand-green-dark: oklch(0.37 0.09 132); /* #2a4c09 */
+  --brand-green: oklch(0.42 0.08 132); /* #3a5a1c */
+  --brand-navy: oklch(0.24 0.14 268); /* #071166 */
+  --brand-blue: oklch(0.29 0.15 268); /* #101b7b */
+  --brand-purple-dark: oklch(0.32 0.16 310); /* #48066c */
+  --brand-purple: oklch(0.36 0.16 310); /* #580e80 */
+  --brand-green-logo: oklch(0.445 0.123 135.5); /* logo green #32620E */
+  --brand-red-logo: #990000; /* exact background of the Turismo logo */
+
+  --cream: #17141c;
+  --paper: #17141c;
+  --background: var(--cream);
+  --foreground: #f4efe6;
+  --card: #211c2a;
+  --card-foreground: var(--foreground);
+  --popover: var(--card);
+  --popover-foreground: var(--foreground);
+  --primary: #c3a5f0;
+  --primary-foreground: #17141c;
+  --secondary: #241f2d;
+  --secondary-foreground: var(--foreground);
+  --muted: var(--secondary);
+  --muted-foreground: #c9c2d3;
+  --accent: oklch(0.29 0.018 300);
+  --accent-foreground: var(--foreground);
+  --destructive: oklch(0.77 0.1 25);
+  --destructive-foreground: var(--background);
+  --border: #352e40;
+  --input: oklch(0.44 0.006 80);
+  --ring: oklch(0.77 0.055 290);
+  --warm-start: var(--brand-yellow);
+  --warm-end: var(--brand-orange);
+  --cool-start: oklch(0.53 0.2 265);
+  --cool-end: oklch(0.5 0.23 310);
+  --cool-highlight: #c3a5f0;
+  --eyebrow: #f0b45a;
+  --gradient-warm: linear-gradient(125deg, var(--warm-start), var(--warm-end));
+  --gradient-cool: linear-gradient(125deg, var(--cool-start), var(--cool-end));
+  --shadow-sticker-value: none;
+  --shadow-card-value: none;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@utility font-display {
+  font-family: var(--font-display);
+  letter-spacing: 0;
+  line-height: 1.12;
+  text-transform: none;
+}
+
+@utility font-hand {
+  font-family: var(--font-hand);
+}
+
+@utility sticker {
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sticker-value);
+}
+
+@utility gradient-warm {
+  background: var(--gradient-warm);
+}
+@utility gradient-cool {
+  background: var(--gradient-cool);
+}
+@utility accent-rule {
+  border-color: var(--border);
+  border-top-width: 0;
+}
+
+@utility site-shell {
+  width: calc(100% - 40px);
+  max-width: 1440px;
+  margin-inline: auto;
+  @media (min-width: 768px) {
+    width: calc(100% - 64px);
+  }
+}
+
+@utility text-gradient-warm {
+  background-image: var(--gradient-warm);
+  background-clip: text;
+  color: transparent;
+}
+
+@utility text-gradient-cool {
+  background-image: var(--gradient-cool);
+  background-clip: text;
+  color: transparent;
+}
+
+@utility eyebrow {
+  color: var(--eyebrow);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
