@@ -60,7 +60,7 @@ function Index() {
         <div className="site-shell grid items-center gap-10 py-14 md:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] md:py-20">
           <div className="min-w-0">
             <p className="eyebrow">¡Hola, cerebro diferente!</p>
-            <h1 className="font-display mt-4 text-5xl text-foreground sm:text-6xl lg:text-7xl">
+            <h1 className="font-sans mt-4 text-5xl font-bold tracking-tight text-foreground sm:text-6xl lg:text-7xl">
               Herramientas para una vida que funcione <span className="text-cool-highlight">contigo</span>, no contra ti.
             </h1>
             <p className="mt-6 max-w-lg text-lg leading-relaxed text-muted-foreground">
