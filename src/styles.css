@@ -76,8 +76,8 @@
   --brand-green-logo: oklch(0.445 0.123 135.5);
   --brand-red-logo: #990000;
 
-  --cream: #090909;
-  --paper: #10100f;
+  --cream: #000000;
+  --paper: #000000;
   --background: var(--cream);
   --foreground: #f3f0e9;
   --card: #17131d;
@@ -201,11 +201,11 @@
   .site-page {
     min-height: 100vh;
     overflow: clip;
-    background: #090909;
+    background: #000000;
   }
 
   .site-header {
-    background: rgb(9 9 9 / 94%);
+    background: rgb(0 0 0 / 96%);
   }
 
   .page-bulbs-layer {
@@ -262,7 +262,7 @@
   }
 
   .site-footer {
-    background: rgb(9 9 9 / 92%);
+    background: rgb(0 0 0 / 96%);
   }
 
   .faq-list {
