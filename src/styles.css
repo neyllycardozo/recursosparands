@@ -58,55 +58,55 @@
 }
 
 :root {
-  --radius: 1rem;
+  --radius: 0.9rem;
 
   /* Brand palette (Turismo para NDs) */
-  --brand-red-dark: oklch(0.4 0.16 27); /* #990000 */
-  --brand-red: oklch(0.47 0.18 27); /* #ae1010 */
-  --brand-orange-dark: oklch(0.56 0.17 45); /* #c85103 */
-  --brand-orange: oklch(0.64 0.17 47); /* #dd6212 */
-  --brand-amber: oklch(0.79 0.17 75); /* #ffad03 */
-  --brand-yellow: oklch(0.85 0.17 90); /* #ffc700 */
-  --brand-green-dark: oklch(0.37 0.09 132); /* #2a4c09 */
-  --brand-green: oklch(0.42 0.08 132); /* #3a5a1c */
-  --brand-navy: oklch(0.24 0.14 268); /* #071166 */
-  --brand-blue: oklch(0.29 0.15 268); /* #101b7b */
-  --brand-purple-dark: oklch(0.32 0.16 310); /* #48066c */
-  --brand-purple: oklch(0.36 0.16 310); /* #580e80 */
-  --brand-green-logo: oklch(0.445 0.123 135.5); /* logo green #32620E */
-  --brand-red-logo: #990000; /* exact background of the Turismo logo */
+  --brand-red-dark: oklch(0.4 0.16 27);
+  --brand-red: oklch(0.47 0.18 27);
+  --brand-orange-dark: oklch(0.56 0.17 45);
+  --brand-orange: oklch(0.64 0.17 47);
+  --brand-amber: oklch(0.79 0.17 75);
+  --brand-yellow: oklch(0.85 0.17 90);
+  --brand-green-dark: oklch(0.37 0.09 132);
+  --brand-green: oklch(0.42 0.08 132);
+  --brand-navy: oklch(0.24 0.14 268);
+  --brand-blue: oklch(0.29 0.15 268);
+  --brand-purple-dark: oklch(0.32 0.16 310);
+  --brand-purple: oklch(0.36 0.16 310);
+  --brand-green-logo: oklch(0.445 0.123 135.5);
+  --brand-red-logo: #990000;
 
-  --cream: #17141c;
-  --paper: #17141c;
+  --cream: #000000;
+  --paper: #000000;
   --background: var(--cream);
-  --foreground: #f4efe6;
-  --card: #211c2a;
+  --foreground: #f3f0e9;
+  --card: #17131d;
   --card-foreground: var(--foreground);
-  --popover: var(--card);
+  --popover: #17131d;
   --popover-foreground: var(--foreground);
-  --primary: #c3a5f0;
-  --primary-foreground: #17141c;
-  --secondary: #241f2d;
-  --secondary-foreground: var(--foreground);
-  --muted: var(--secondary);
-  --muted-foreground: #c9c2d3;
-  --accent: oklch(0.29 0.018 300);
-  --accent-foreground: var(--foreground);
-  --destructive: oklch(0.77 0.1 25);
+  --primary: #ffad03;
+  --primary-foreground: #211500;
+  --secondary: #2a1a37;
+  --secondary-foreground: #ffad03;
+  --muted: #211725;
+  --muted-foreground: #bdb4c5;
+  --accent: #2e1d3d;
+  --accent-foreground: #ffad03;
+  --destructive: oklch(0.7 0.16 25);
   --destructive-foreground: var(--background);
-  --border: #352e40;
-  --input: oklch(0.44 0.006 80);
-  --ring: oklch(0.77 0.055 290);
-  --warm-start: var(--brand-yellow);
-  --warm-end: var(--brand-orange);
-  --cool-start: oklch(0.53 0.2 265);
-  --cool-end: oklch(0.5 0.23 310);
-  --cool-highlight: #c3a5f0;
-  --eyebrow: #f0b45a;
+  --border: #352a40;
+  --input: #41324e;
+  --ring: #ffad03;
+  --warm-start: #ffad03;
+  --warm-end: #ffad03;
+  --cool-start: #432b55;
+  --cool-end: #291a37;
+  --cool-highlight: #ffad03;
+  --eyebrow: #ffbf43;
   --gradient-warm: linear-gradient(125deg, var(--warm-start), var(--warm-end));
   --gradient-cool: linear-gradient(125deg, var(--cool-start), var(--cool-end));
   --shadow-sticker-value: none;
-  --shadow-card-value: none;
+  --shadow-card-value: 0 18px 45px rgb(0 0 0 / 22%);
 }
 
 @layer base {
@@ -117,7 +117,9 @@
     scroll-behavior: smooth;
   }
   body {
+    min-width: 320px;
     background-color: var(--color-background);
+    
     color: var(--color-foreground);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
@@ -142,7 +144,7 @@
 @utility font-display {
   font-family: var(--font-display);
   letter-spacing: 0;
-  line-height: 1.12;
+  line-height: 1.08;
   text-transform: none;
 }
 
@@ -156,7 +158,7 @@
 }
 
 @utility gradient-warm {
-  background: var(--gradient-warm);
+  background: #ffad03;
 }
 @utility gradient-cool {
   background: var(--gradient-cool);
@@ -168,10 +170,10 @@
 
 @utility site-shell {
   width: calc(100% - 40px);
-  max-width: 1440px;
+  max-width: 1240px;
   margin-inline: auto;
   @media (min-width: 768px) {
-    width: calc(100% - 64px);
+    width: calc(100% - 80px);
   }
 }
 
@@ -189,8 +191,81 @@
 
 @utility eyebrow {
   color: var(--eyebrow);
-  font-size: 0.8rem;
-  font-weight: 600;
-  letter-spacing: 0.2em;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
+}
+
+@layer components {
+  .site-page {
+    min-height: 100vh;
+    overflow: clip;
+    background: #000000;
+  }
+
+  .site-header {
+    background: rgb(0 0 0 / 96%);
+  }
+
+  .page-bulbs-layer {
+    contain: paint;
+  }
+
+  .page-bulb {
+    color: #ffe19a;
+    filter:
+      drop-shadow(0 0 3px rgb(255 214 115 / 55%))
+      drop-shadow(0 0 9px rgb(255 173 3 / 28%));
+  }
+
+  .site-nav-link {
+    color: #bcb6ab;
+    transition: color 160ms ease;
+  }
+
+  .site-nav-link:hover {
+    color: var(--primary);
+  }
+
+  .hero-illustration {
+    box-shadow: 0 22px 70px rgb(0 0 0 / 26%);
+  }
+
+  .value-card {
+    min-height: 118px;
+    transition: border-color 180ms ease, background-color 180ms ease;
+  }
+
+  .value-card:hover {
+    border-color: rgb(161 111 199 / 55%);
+    background-color: #21172b;
+  }
+
+  .product-card {
+    transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+  }
+
+  .product-card:hover {
+    transform: translateY(-3px);
+    border-color: rgb(161 111 199 / 55%);
+    box-shadow: var(--shadow-card-value);
+  }
+
+  .about-logo-card {
+    background: #000000;
+  }
+
+  .suggestion-banner {
+    background: linear-gradient(110deg, #2d1d3b 0%, #1e1528 58%, #2d1d3b 100%);
+    border-color: #4a3560;
+  }
+
+  .site-footer {
+    background: rgb(0 0 0 / 96%);
+  }
+
+  .faq-list {
+    border-top: 1px solid var(--border);
+  }
 }

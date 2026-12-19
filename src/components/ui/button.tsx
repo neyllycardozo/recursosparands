@@ -20,7 +20,7 @@ const buttonVariants = cva(
         sun: "rounded-full bg-secondary text-secondary-foreground font-semibold hover:bg-accent focus-visible:ring-2",
         ivory: "rounded-lg bg-primary text-primary-foreground font-semibold hover:brightness-105 focus-visible:ring-2",
         line: "rounded-lg bg-primary text-primary-foreground font-semibold hover:brightness-105 focus-visible:ring-2",
-        soft: "rounded-lg border border-border bg-secondary text-foreground font-semibold hover:bg-accent focus-visible:ring-2",
+        soft: "rounded-lg border border-border bg-secondary text-primary font-semibold hover:bg-accent focus-visible:ring-2",
         inverse: "rounded-full bg-secondary text-secondary-foreground font-semibold hover:bg-accent focus-visible:ring-2",
       },
       size: {

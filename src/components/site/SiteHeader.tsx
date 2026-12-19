@@ -4,8 +4,6 @@ import { Menu, X } from "lucide-react";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { track } from "@/lib/leads";
 import { cn } from "@/lib/utils";
-import recursosSymbol from "@/assets/recursos-symbol.asset.json";
-import recursosWordmark from "@/assets/recursos-wordmark.png";
 
 const links = [
   { hash: "recursos", label: "Recursos" },
@@ -15,9 +13,15 @@ const links = [
 
 export function Logo() {
   return (
-    <Link to="/" className="flex shrink-0 items-center gap-2.5" aria-label="Recursos para NDs, inicio">
-      <img src={recursosSymbol.url} alt="" width={256} height={256} className="size-9 shrink-0 sm:size-10" />
-      <img src={recursosWordmark} alt="Recursos para NDs" width={294} height={37} className="h-4 w-auto sm:h-[18px]" />
+    <Link to="/" className="flex shrink-0 items-center" aria-label="Recursos para NDs, inicio">
+      <img
+        src="/assets/recursos-para-nds.svg"
+        alt="Recursos para NDs"
+        width={140}
+        height={64}
+        className="h-12 w-[112px] object-cover object-center sm:h-14 sm:w-[128px]"
+        decoding="async"
+      />
     </Link>
   );
 }

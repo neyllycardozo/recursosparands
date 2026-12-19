@@ -1,18 +1,20 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowDown, ArrowUpRight, Compass, Instagram, Lightbulb } from "lucide-react";
+import { ArrowDown, ArrowUpRight, Clock3, Compass, Instagram, SlidersHorizontal, Sparkles } from "lucide-react";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { ProductCard } from "@/components/site/ProductCard";
 import { NeedFinder } from "@/components/site/NeedFinder";
 import { SuggestionDialog } from "@/components/site/SuggestionDialog";
+import { BackgroundBulbs } from "@/components/site/BackgroundBulbs";
 import { ResourceAdvisor } from "@/components/site/ResourceAdvisor";
+import { Logo } from "@/components/site/SiteHeader";
 import { openCookieSettings } from "@/components/site/CookieBanner";
 import { products, INSTAGRAM_URL } from "@/data/catalog";
 import { track } from "@/lib/leads";
 import { cn } from "@/lib/utils";
 
 const TITLE = "Recursos para NDs · Herramientas para una vida que funcione contigo";
-const DESC = "Recursos digitales prácticos para personas neurodivergentes: organización, energía social, sobrecarga sensorial, rutinas y viajes. Un proyecto de Turismo para NDs.";
+const DESC = "Recursos digitales prácticos para personas neurodivergentes: organización, energía, sobrecarga sensorial, rutinas y viajes. Un proyecto de Turismo para NDs.";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -38,159 +40,182 @@ const faqs: [string, string][] = [
   ["¿Cómo puedo sugerir una nueva herramienta?", "Usa el botón “Sugerir una idea” en esta página. Leemos todas las propuestas."],
 ];
 
+
+
 function Index() {
   return (
-    <>
-      <header className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur">
-        <div className="site-shell flex items-center justify-between gap-4 py-3">
-          <Link to="/" aria-label="Recursos para NDs, inicio" className="shrink-0">
-            <img src="/assets/recursos-logo-transparent.png" alt="Recursos para NDs" width={262} height={149} className="h-11 w-auto" />
-          </Link>
+    <div className="site-page relative isolate">
+      <BackgroundBulbs />
+      <header className="site-header sticky top-0 z-40 border-b border-border backdrop-blur">
+        <div className="site-shell flex min-h-16 items-center justify-between gap-4 py-2">
+          <Logo />
           <nav aria-label="Principal" className="hidden items-center gap-8 text-sm font-semibold md:flex">
-            <Link to="/" hash="recursos" className="hover:text-primary">Recursos</Link>
-            <Link to="/" hash="sobre" className="hover:text-primary">Sobre el proyecto</Link>
-            <Link to="/" hash="preguntas" className="hover:text-primary">Preguntas frecuentes</Link>
+            <Link to="/" hash="recursos" className="site-nav-link">Recursos</Link>
+            <Link to="/" hash="sobre" className="site-nav-link">Sobre el proyecto</Link>
+            <Link to="/" hash="preguntas" className="site-nav-link">Preguntas frecuentes</Link>
           </nav>
           <SuggestionDialog trigger={<Button variant="soft" size="lg">Sugerir una idea <ArrowUpRight aria-hidden /></Button>} />
         </div>
       </header>
 
-      {/* HERO */}
-      <section className="border-b border-border">
-        <div className="site-shell grid items-center gap-10 py-14 md:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] md:py-20">
-          <div className="min-w-0">
-            <p className="eyebrow">¡Hola, cerebro diferente!</p>
-            <h1 className="font-display mt-4 text-5xl text-foreground sm:text-6xl lg:text-7xl">
-              Herramientas para una vida que funcione <span className="text-cool-highlight">contigo</span>, no contra ti.
-            </h1>
-            <p className="mt-6 max-w-lg text-lg leading-relaxed text-muted-foreground">
-              Recursos prácticos para organizarte, cuidar tu energía y hacer las cosas a tu manera. Diseñados pensando en las distintas formas de experimentar el mundo.
-            </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Link to="/" hash="recursos" onClick={() => track("hero_explore")} className={buttonVariants({ variant: "line", size: "xl" })}>
-                Explorar recursos <ArrowDown aria-hidden />
-              </Link>
-              <NeedFinder trigger={<Button variant="soft" size="xl"><Compass aria-hidden /> Descubrir qué necesito</Button>} />
-            </div>
-          </div>
-          <div className="relative rounded-3xl border border-border bg-card p-8">
-            <div aria-hidden className="absolute inset-10 rounded-full border border-border" />
-            <div aria-hidden className="absolute inset-16 rounded-full bg-accent/60" />
-            <img src="/assets/avatar-transparent.png" alt="" aria-hidden className="relative mx-auto h-auto w-56 sm:w-72" />
-            <span className="eyebrow absolute bottom-6 left-6 rounded-md border border-border bg-background/70 px-3 py-1.5">A tu manera</span>
-          </div>
-        </div>
-      </section>
-
-      {/* VALOR */}
-      <section className="border-b border-border py-20 text-foreground">
-        <div className="site-shell">
-          <div className="grid gap-6 md:grid-cols-2 md:items-end">
-            <div>
-              <p className="eyebrow">Menos exigencias, más apoyo</p>
-              <h2 className="font-display mt-3 max-w-2xl text-4xl sm:text-5xl">No necesitas otra lista de cosas que deberías hacer.</h2>
-            </div>
-            <p className="max-w-lg text-lg leading-relaxed text-muted-foreground">
-              Estos recursos buscan facilitar tareas específicas con herramientas visuales, instrucciones claras y opciones flexibles. Tú decides qué usar.
-            </p>
-          </div>
-          <div className="mt-10 grid gap-4 md:grid-cols-3">
-            {[
-              { t: "Para la vida cotidiana", d: "Recursos centrados en situaciones reales." },
-              { t: "Flexibles", d: "Usa únicamente las herramientas que te sirvan." },
-              { t: "A tu ritmo", d: "Sin obligación de completar todo ni seguir una rutina perfecta." },
-            ].map((b, i) => (
-              <div key={b.t} className="rounded-xl border border-border bg-card p-6">
-                <p className="eyebrow">0{i + 1} /</p>
-                <h3 className="mt-3 text-lg font-bold">{b.t}</h3>
-                <p className="mt-2 text-muted-foreground">{b.d}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <ResourceAdvisor />
-
-      {/* PRODUCTOS */}
-      <section id="recursos" className="scroll-mt-20 border-b border-border py-20" aria-labelledby="prod-title">
-        <div className="site-shell">
-          <h2 id="prod-title" className="font-display text-4xl sm:text-5xl">Recursos para la vida real</h2>
-          <p className="mt-4 max-w-xl text-lg text-muted-foreground">
-            Herramientas digitales para situaciones concretas, sin fórmulas mágicas ni exigencias imposibles.
-          </p>
-          <p className="mt-3 inline-block rounded-full bg-accent px-4 py-2 text-sm font-semibold">
-            Próximos lanzamientos · Anótate para recibir acceso anticipado, sin costo ni compromiso.
-          </p>
-          <div className="mt-10 grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
-            {products.map((p) => <ProductCard key={p.slug} product={p} />)}
-          </div>
-        </div>
-      </section>
-
-      <div className="relative">
-
-        {/* COMUNIDAD */}
-        <section className="border-b border-border py-20">
-          <div className="relative z-20 mx-auto max-w-4xl px-5">
-            <div className="py-12 text-center text-foreground sm:py-16">
-              <Lightbulb className="mx-auto size-10" aria-hidden />
-              <h2 className="font-display mt-4 text-4xl sm:text-5xl">¿Qué te gustaría que fuera más fácil?</h2>
-              <p className="mx-auto mt-4 max-w-xl text-lg">
-                Cuéntanos qué situaciones cotidianas te cuestan: tus ideas deciden qué creamos.
+      <main className="relative z-10">
+        {/* HERO */}
+        <section className="border-b border-border">
+          <div className="site-shell grid items-center gap-10 py-12 md:grid-cols-[minmax(0,1.12fr)_minmax(300px,0.88fr)] md:gap-12 md:py-16 lg:py-20">
+            <div className="min-w-0">
+              <p className="eyebrow">¡Hola, cerebro diferente!</p>
+              <h1 className="font-display mt-4 max-w-3xl text-5xl text-foreground sm:text-6xl lg:text-[4.25rem]">
+                Herramientas para una vida que funcione <span className="text-cool-highlight">contigo</span>, no contra ti.
+              </h1>
+              <p className="mt-5 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+                Recursos prácticos para organizarte, cuidar tu energía y hacer las cosas a tu manera. Diseñados pensando en las distintas formas de experimentar el mundo.
               </p>
-              <SuggestionDialog trigger={<Button variant="brand" size="xl" className="mt-7">Enviar una sugerencia</Button>} />
+              <div className="mt-7 flex flex-wrap gap-3">
+                <Link to="/" hash="recursos" onClick={() => track("hero_explore")} className={buttonVariants({ variant: "line", size: "xl" })}>
+                  Explorar recursos <ArrowDown aria-hidden />
+                </Link>
+                <NeedFinder trigger={<Button variant="soft" size="xl"><Compass aria-hidden /> Descubrir qué necesito</Button>} />
+              </div>
+            </div>
+            <div className="hero-illustration relative mx-auto w-full max-w-[470px] overflow-hidden rounded-3xl border border-border bg-card p-7 sm:p-8">
+              <div aria-hidden className="absolute inset-10 rounded-full border border-border" />
+              <div aria-hidden className="absolute inset-16 rounded-full bg-accent/60" />
+              <img src="/assets/avatar-transparent.png" alt="" aria-hidden className="relative mx-auto h-auto w-56 sm:w-72" />
+              <span className="eyebrow absolute bottom-5 left-5 rounded-md border border-border bg-background/90 px-3 py-1.5">A tu manera</span>
             </div>
           </div>
         </section>
 
-        {/* SOBRE */}
-        <section id="sobre" className="scroll-mt-20 border-b border-border bg-paper py-20 text-foreground" aria-labelledby="about-title">
-          <div className="relative z-20 mx-auto max-w-3xl px-5 text-center">
-            <h2 id="about-title" className="font-display flex flex-col items-center justify-center gap-5 text-4xl sm:text-5xl">
-              <span>Un proyecto que nace de</span>
-              <img src="/assets/turismo-logo-red-transparent.png" alt="Turismo para NDs" loading="lazy" className="block h-24 w-auto max-w-full sm:h-32" />
-            </h2>
-            <div className="mx-auto mt-8 max-w-2xl space-y-4 text-center text-lg">
-              <p>Recursos para NDs surge de Turismo para NDs, un proyecto de divulgación sobre neurodivergencia y accesibilidad que busca explorar formas de hacer que las experiencias cotidianas sean más accesibles.</p>
-              <p>Esta nueva etapa amplía esa idea con recursos prácticos relacionados con la organización, la energía, las necesidades sensoriales y otras situaciones de la vida diaria.</p>
-              <p>El objetivo es desarrollar herramientas que partan de necesidades reales y seguir explorando qué recursos pueden resultar útiles para la comunidad.</p>
+        {/* VALOR */}
+        <section className="border-b border-border py-14 md:py-16">
+          <div className="site-shell">
+            <div className="grid gap-5 md:grid-cols-2 md:items-end">
+              <div>
+                <p className="eyebrow">Menos exigencias, más apoyo</p>
+                <h2 className="font-display mt-3 max-w-2xl text-4xl sm:text-5xl">No necesitas otra lista de cosas que deberías hacer.</h2>
+              </div>
+              <p className="max-w-lg text-base leading-relaxed text-muted-foreground md:justify-self-end">
+                Estos recursos buscan facilitar tareas específicas con herramientas visuales, instrucciones claras y opciones flexibles. Tú decides qué usar.
+              </p>
+            </div>
+            <div className="mt-8 grid gap-3 md:grid-cols-3">
+              {[
+                { t: "Para la vida cotidiana", d: "Recursos centrados en situaciones reales.", Icon: Sparkles },
+                { t: "Flexibles", d: "Usa únicamente las herramientas que te sirvan.", Icon: SlidersHorizontal },
+                { t: "A tu ritmo", d: "Sin obligación de completar todo ni seguir una rutina perfecta.", Icon: Clock3 },
+              ].map(({ t, d, Icon }) => (
+                <article key={t} className="value-card rounded-xl border border-border bg-card p-5">
+                  <Icon className="size-5 text-primary" aria-hidden />
+                  <h3 className="mt-3 text-base font-bold">{t}</h3>
+                  <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{d}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* CATÁLOGO */}
+        <section id="recursos" className="scroll-mt-20 border-b border-border py-14 md:py-16" aria-labelledby="prod-title">
+          <div className="site-shell">
+            <p className="eyebrow">Herramientas digitales</p>
+            <h2 id="prod-title" className="font-display mt-3 text-4xl sm:text-5xl">Recursos para la vida real</h2>
+            <p className="mt-3 max-w-xl text-base leading-relaxed text-muted-foreground">
+              Herramientas digitales para situaciones concretas, sin fórmulas mágicas ni exigencias imposibles.
+            </p>
+            <p className="mt-3 inline-flex rounded-full border border-border bg-accent px-3 py-1.5 text-xs font-semibold text-primary">
+              Próximos lanzamientos · Acceso anticipado sin costo ni compromiso
+            </p>
+            <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {products.map((p) => <ProductCard key={p.slug} product={p} />)}
+            </div>
+          </div>
+        </section>
+
+        {/* ORIENTACIÓN */}
+        <ResourceAdvisor />
+
+        {/* SOBRE EL PROYECTO */}
+        <section id="sobre" className="scroll-mt-20 border-b border-border py-14 md:py-16" aria-labelledby="about-title">
+          <div className="site-shell grid items-center gap-8 md:grid-cols-[0.72fr_1.28fr] md:gap-12">
+            <div className="about-logo-card grid min-h-72 place-items-center rounded-2xl border border-border p-6 sm:p-8">
+              <img src="/assets/turismo-para-nds.svg" alt="Turismo para NDs, el proyecto de origen" loading="lazy" className="block h-56 w-56 max-w-full object-contain sm:h-64 sm:w-64" />
+            </div>
+            <div>
+              <p className="eyebrow">Detrás de Recursos para NDs</p>
+              <h2 id="about-title" className="font-display mt-3 max-w-2xl text-4xl sm:text-5xl">Un proyecto que nace de Turismo para NDs</h2>
+              <div className="mt-5 max-w-3xl space-y-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
+                <p>Recursos para NDs surge de Turismo para NDs, un proyecto de divulgación sobre neurodivergencia y accesibilidad que busca explorar formas de hacer que las experiencias cotidianas sean más accesibles.</p>
+                <p>Esta nueva etapa amplía esa idea con recursos prácticos relacionados con la organización, la energía, las necesidades sensoriales y otras situaciones de la vida diaria.</p>
+                <p>El objetivo es desarrollar herramientas que partan de necesidades reales y seguir explorando qué recursos pueden resultar útiles para la comunidad.</p>
+              </div>
               <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" onClick={() => track("instagram_click")}
-                className={cn(buttonVariants({ variant: "line", size: "xl" }), "mt-2")}>
-                <Instagram aria-hidden /> Seguir a @turismoparands
+                className={cn(buttonVariants({ variant: "line", size: "lg" }), "mt-5")}>
+                Seguir a @turismoparands <ArrowUpRight aria-hidden />
               </a>
             </div>
           </div>
         </section>
 
         {/* FAQ */}
-        <section id="preguntas" className="scroll-mt-20 border-b border-border py-20" aria-labelledby="faq-title">
-          <div className="relative z-20 mx-auto max-w-3xl px-5">
-            <h2 id="faq-title" className="font-display text-4xl sm:text-5xl">Preguntas frecuentes</h2>
-            <Accordion type="single" collapsible className="mt-8">
+        <section id="preguntas" className="scroll-mt-20 border-b border-border py-14 md:py-16" aria-labelledby="faq-title">
+          <div className="site-shell grid gap-8 md:grid-cols-[0.62fr_1.38fr] md:gap-12">
+            <div>
+              <p className="eyebrow">Antes de empezar</p>
+              <h2 id="faq-title" className="font-display mt-3 text-4xl sm:text-5xl">Preguntas frecuentes</h2>
+              <p className="mt-3 max-w-sm text-sm leading-relaxed text-muted-foreground">
+                Formatos, acceso y a quién van dirigidas estas herramientas.
+              </p>
+              <div className="mt-6 flex flex-col items-start gap-3 text-sm font-semibold text-muted-foreground">
+                <button type="button" onClick={openCookieSettings} className="underline underline-offset-4 hover:text-foreground">
+                  Preferencias de cookies
+                </button>
+                <Link to="/privacidad" className="underline underline-offset-4 hover:text-foreground">Política de privacidad</Link>
+                <Link to="/terminos" className="underline underline-offset-4 hover:text-foreground">Términos</Link>
+              </div>
+            </div>
+            <Accordion type="single" collapsible className="faq-list">
               {faqs.map(([q, a]) => (
-                <AccordionItem key={q} value={q} className="border-b-2">
-                  <AccordionTrigger className="text-left text-lg font-semibold">{q}</AccordionTrigger>
-                  <AccordionContent className="text-base text-muted-foreground">{a}</AccordionContent>
+                <AccordionItem key={q} value={q} className="faq-item border-b border-border">
+                  <AccordionTrigger className="py-4 text-left text-sm font-semibold hover:text-primary sm:text-base">{q}</AccordionTrigger>
+                  <AccordionContent className="pb-4 text-sm leading-relaxed text-muted-foreground">{a}</AccordionContent>
                 </AccordionItem>
               ))}
             </Accordion>
-            <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm font-semibold text-muted-foreground">
-              <button type="button" onClick={openCookieSettings} className="underline underline-offset-4 hover:text-foreground">
-                Preferencias de cookies
-              </button>
-              <Link to="/privacidad" className="underline underline-offset-4 hover:text-foreground">
-                Política de privacidad
-              </Link>
-              <Link to="/terminos" className="underline underline-offset-4 hover:text-foreground">
-                Términos
-              </Link>
-            </div>
           </div>
         </section>
 
-        <p className="site-shell relative z-20 pb-8 text-center text-sm text-muted-foreground">© 2026 Recursos para NDs</p>
-      </div>
-    </>
+        {/* SUGERENCIAS */}
+        <section className="border-b border-border py-10 md:py-12">
+          <div className="site-shell">
+            <div className="suggestion-banner flex flex-col gap-6 rounded-2xl border border-border bg-card p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
+              <div>
+                <p className="eyebrow">Tus ideas cuentan</p>
+                <h2 className="font-display mt-2 text-3xl sm:text-4xl">¿Qué te gustaría que fuera más fácil?</h2>
+                <p className="mt-2 text-sm text-muted-foreground">Cuéntanos qué situaciones cotidianas te cuestan: tus ideas deciden qué creamos.</p>
+              </div>
+              <SuggestionDialog trigger={<Button variant="brand" size="xl" className="shrink-0">Sugerir una idea <ArrowUpRight aria-hidden /></Button>} />
+            </div>
+          </div>
+        </section>
+      </main>
+
+      {/* FOOTER */}
+      <footer className="site-footer relative z-10">
+        <div className="site-shell flex flex-col gap-5 py-6 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-5">
+            <Logo />
+            <span className="text-xs text-muted-foreground">Herramientas para hacer las cosas a tu manera.</span>
+          </div>
+          <nav aria-label="Enlaces del pie de página" className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-semibold">
+            <Link to="/" hash="recursos" className="site-nav-link">Recursos</Link>
+            <Link to="/" hash="preguntas" className="site-nav-link">Preguntas frecuentes</Link>
+            <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" onClick={() => track("instagram_click")} className="site-nav-link">@turismoparands <ArrowUpRight className="inline size-3" aria-hidden /></a>
+          </nav>
+        </div>
+        <div className="site-shell border-t border-border py-4 text-[11px] text-muted-foreground">
+          © 2026 Recursos para NDs · Un proyecto de Turismo para NDs
+        </div>
+      </footer>
+    </div>
   );
 }
