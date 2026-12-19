@@ -6,7 +6,6 @@ import { ProductCard } from "@/components/site/ProductCard";
 import { NeedFinder } from "@/components/site/NeedFinder";
 import { SuggestionDialog } from "@/components/site/SuggestionDialog";
 import { BackgroundBulbs } from "@/components/site/BackgroundBulbs";
-import { ResourceAdvisor } from "@/components/site/ResourceAdvisor";
 import { Logo } from "@/components/site/SiteHeader";
 import { openCookieSettings } from "@/components/site/CookieBanner";
 import { products, INSTAGRAM_URL } from "@/data/catalog";
@@ -130,9 +129,6 @@ function Index() {
             </div>
           </div>
         </section>
-
-        {/* ORIENTACIÓN */}
-        <ResourceAdvisor />
 
         {/* SOBRE EL PROYECTO */}
         <section id="sobre" className="scroll-mt-20 border-b border-border py-14 md:py-16" aria-labelledby="about-title">
