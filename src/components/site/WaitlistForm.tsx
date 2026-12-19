@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from "react";
 import { CheckCircle2, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { joinWaitlist, waitlistSchema } from "@/lib/leads";
+import { waitlistSchema } from "@/lib/leads";
 import { trackWaitlistLead } from "@/lib/pixel";
 import { sendToAppsScript } from "@/lib/apps-script";
 
@@ -12,7 +12,6 @@ export function WaitlistForm({ productSlug, productName }: Props) {
   const [consent, setConsent] = useState(false);
   const [state, setState] = useState<"idle" | "loading" | "success" | "error">("idle");
   const [error, setError] = useState<string | null>(null);
-  const [already, setAlready] = useState(false);
 
   async function onSubmit(e: FormEvent) {
     e.preventDefault();
@@ -25,14 +24,8 @@ export function WaitlistForm({ productSlug, productName }: Props) {
     setError(null);
     setState("loading");
     try {
-      // Google Sheets is the primary destination for this form. Supabase is
-      // a secondary copy and must not turn a successful sheet submission into
-      // a visible failure.
-      const [dbResult] = await Promise.all([
-        joinWaitlist(parsed.data).catch(() => null),
-        sendToAppsScript(productName, parsed.data.email),
-      ]);
-      setAlready(dbResult?.alreadyJoined ?? false);
+      // Google Sheets is the only storage destination for waitlist registrations.
+      await sendToAppsScript(productName, parsed.data.email);
       setEmail("");
       setState("success");
       void trackWaitlistLead(productSlug);
@@ -46,9 +39,7 @@ export function WaitlistForm({ productSlug, productName }: Props) {
     return (
       <div role="status" className="rounded-2xl bg-accent p-5 text-accent-foreground">
         <CheckCircle2 className="mb-2 size-7 text-cool-highlight" aria-hidden />
-        <p className="font-semibold">
-          {already ? "Ya estabas en la lista." : "¡Listo! Quedaste registrado en la lista de acceso anticipado."}
-        </p>
+        <p className="font-semibold">¡Listo! Quedaste registrado en la lista de acceso anticipado.</p>
         <p className="mt-1 text-sm">
           Te escribiremos solo para contarte novedades de <strong>{productName}</strong>. Puedes pedir que borremos tu correo cuando quieras.
         </p>
