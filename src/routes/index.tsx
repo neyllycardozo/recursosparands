@@ -1,10 +1,11 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowDown, ArrowUpRight, Clock3, Compass, Instagram, Lightbulb, SlidersHorizontal, Sparkles } from "lucide-react";
+import { ArrowDown, ArrowUpRight, Clock3, Compass, Instagram, SlidersHorizontal, Sparkles } from "lucide-react";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { ProductCard } from "@/components/site/ProductCard";
 import { NeedFinder } from "@/components/site/NeedFinder";
 import { SuggestionDialog } from "@/components/site/SuggestionDialog";
+import { BackgroundBulbs } from "@/components/site/BackgroundBulbs";
 import { ResourceAdvisor } from "@/components/site/ResourceAdvisor";
 import { Logo } from "@/components/site/SiteHeader";
 import { openCookieSettings } from "@/components/site/CookieBanner";
@@ -40,43 +41,6 @@ const faqs: [string, string][] = [
 ];
 
 
-const bulbPositions = [
-  ["3%", "2.5%", 13, -14, 0.28], ["23%", "5%", 12, 12, 0.3], ["56%", "3.5%", 15, -8, 0.36],
-  ["83%", "4%", 12, 18, 0.28], ["97%", "6%", 15, -12, 0.34], ["14%", "9%", 10, 8, 0.24],
-  ["37%", "12%", 13, -18, 0.3], ["70%", "10%", 11, 14, 0.28], ["91%", "14%", 14, -6, 0.34],
-  ["5%", "21%", 14, 10, 0.3], ["28%", "19%", 11, -16, 0.25], ["51%", "23%", 13, 7, 0.3],
-  ["76%", "20%", 12, -10, 0.27], ["95%", "26%", 14, 16, 0.34], ["17%", "31%", 12, -12, 0.28],
-  ["43%", "34%", 15, 8, 0.32], ["64%", "30%", 10, 18, 0.26], ["87%", "36%", 13, -8, 0.3],
-  ["7%", "42%", 11, 13, 0.27], ["31%", "45%", 14, -11, 0.32], ["55%", "43%", 11, 10, 0.25],
-  ["79%", "48%", 15, -15, 0.34], ["97%", "46%", 11, 6, 0.26], ["19%", "54%", 13, 17, 0.3],
-  ["46%", "58%", 12, -8, 0.28], ["69%", "55%", 14, 12, 0.31], ["90%", "61%", 10, -14, 0.25],
-  ["4%", "66%", 14, -5, 0.3], ["27%", "70%", 11, 15, 0.26], ["57%", "73%", 15, -12, 0.32],
-  ["82%", "69%", 12, 9, 0.28], ["96%", "77%", 14, -18, 0.31], ["13%", "82%", 10, 8, 0.24],
-  ["39%", "85%", 13, -10, 0.28], ["63%", "89%", 11, 17, 0.26], ["88%", "86%", 15, -7, 0.32],
-  ["22%", "94%", 12, 11, 0.28], ["75%", "96%", 13, -13, 0.3],
-] as const;
-
-function BackgroundBulbs() {
-  return (
-    <div className="page-bulbs pointer-events-none absolute inset-0 z-0 overflow-hidden" aria-hidden="true">
-      {bulbPositions.map(([left, top, size, rotation, opacity], index) => (
-        <Lightbulb
-          key={index}
-          className="page-bulb absolute"
-          style={{
-            left,
-            top,
-            width: size,
-            height: size,
-            transform: `rotate(${rotation}deg)`,
-            opacity,
-          }}
-          strokeWidth={1.55}
-        />
-      ))}
-    </div>
-  );
-}
 
 function Index() {
   return (
@@ -174,7 +138,7 @@ function Index() {
         <section id="sobre" className="scroll-mt-20 border-b border-border py-14 md:py-16" aria-labelledby="about-title">
           <div className="site-shell grid items-center gap-8 md:grid-cols-[0.72fr_1.28fr] md:gap-12">
             <div className="about-logo-card grid min-h-64 place-items-center rounded-2xl border border-border p-8">
-              <img src="/assets/turismo-logo-transparent.png" alt="Turismo para NDs, el proyecto de origen" loading="lazy" className="block h-36 w-auto max-w-full object-contain sm:h-44" />
+              <img src="/assets/turismo-logo-red-transparent.png" alt="Turismo para NDs, el proyecto de origen" loading="lazy" className="block h-36 w-auto max-w-full object-contain sm:h-44" />
             </div>
             <div>
               <p className="eyebrow">Detrás de Recursos para NDs</p>
