@@ -3,6 +3,7 @@ import { ArrowLeft, Check } from "lucide-react";
 import { WaitlistForm } from "@/components/site/WaitlistForm";
 import { getCategory, getProduct } from "@/data/catalog";
 import { ProductPrice } from "@/components/site/ProductPrice";
+import { BackgroundBulbs } from "@/components/site/BackgroundBulbs";
 
 export const Route = createFileRoute("/recursos/$slug")({
   loader: ({ params }) => {
@@ -40,7 +41,9 @@ function ProductPage() {
   const cat = getCategory(p.category);
   const isAvailable = p.status === "available";
   return (
-    <article className="mx-auto max-w-6xl px-5 py-12 md:py-16">
+    <div className="site-page relative isolate">
+      <BackgroundBulbs />
+      <article className="relative z-10 mx-auto max-w-6xl px-5 py-12 md:py-16">
       <Link to="/" hash="recursos" className="inline-flex items-center gap-2 text-sm font-semibold hover:text-primary">
         <ArrowLeft className="size-4" aria-hidden /> Todos los recursos
       </Link>
@@ -89,6 +92,7 @@ function ProductPage() {
           </div>
         </aside>
       </div>
-    </article>
+      </article>
+    </div>
   );
 }
