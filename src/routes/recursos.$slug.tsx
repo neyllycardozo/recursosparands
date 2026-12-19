@@ -74,7 +74,7 @@ function ProductPage() {
         </div>
 
         <aside className="relative overflow-hidden md:sticky md:top-24 md:self-start">
-          <div className="gradient-cool relative z-20 rounded-t-xl border border-b-0 border-border p-6 text-foreground">
+          <div className="relative z-20 rounded-t-xl border border-b-0 border-primary bg-primary p-6 text-primary-foreground">
             <p className="font-display text-3xl">Acceso anticipado</p>
           </div>
           <div className="relative z-20 rounded-b-xl border border-border bg-card p-6 shadow-card">
