@@ -15,11 +15,11 @@ export function Logo() {
   return (
     <Link to="/" className="flex shrink-0 items-center" aria-label="Recursos para NDs, inicio">
       <img
-        src="/assets/recursos-logo-transparent.png"
+        src="/assets/recursos-para-nds.svg"
         alt="Recursos para NDs"
-        width={262}
-        height={149}
-        className="h-10 w-auto object-contain sm:h-11"
+        width={140}
+        height={64}
+        className="h-12 w-[112px] object-cover object-center sm:h-14 sm:w-[128px]"
         decoding="async"
       />
     </Link>
