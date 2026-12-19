@@ -246,7 +246,7 @@
 
   .product-card:hover {
     transform: translateY(-3px);
-    border-color: rgb(233 196 119 / 48%);
+    border-color: rgb(161 111 199 / 55%);
     box-shadow: var(--shadow-card-value);
   }
 
