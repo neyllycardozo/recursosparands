@@ -3,7 +3,7 @@ import { CheckCircle2, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { sendSuggestionToAppsScript } from "@/lib/apps-script";
-import { sendSuggestion, suggestionSchema, track } from "@/lib/leads";
+import { suggestionSchema } from "@/lib/leads";
 
 export function SuggestionDialog({ trigger }: { trigger: ReactNode }) {
   const [open, setOpen] = useState(false);
@@ -15,7 +15,6 @@ export function SuggestionDialog({ trigger }: { trigger: ReactNode }) {
 
   function reset(o: boolean) {
     setOpen(o);
-    if (o) track("open_suggestion");
     if (!o && state === "success") {
       setMessage(""); setEmail(""); setConsent(false); setState("idle");
     }
@@ -29,12 +28,8 @@ export function SuggestionDialog({ trigger }: { trigger: ReactNode }) {
     setError(null);
     setState("loading");
     try {
-      // Google Sheets is the primary destination. Keep Supabase as a
-      // best-effort secondary copy so its availability cannot mask a saved idea.
-      await Promise.all([
-        sendSuggestionToAppsScript(parsed.data.message, parsed.data.email ?? ""),
-        sendSuggestion(parsed.data).catch(() => undefined),
-      ]);
+      // Google Sheets is the only storage destination for suggestions.
+      await sendSuggestionToAppsScript(parsed.data.message, parsed.data.email ?? "");
       setMessage(""); setEmail(""); setConsent(false);
       setState("success");
       setTimeout(() => { setOpen(false); setState("idle"); }, 2500);
