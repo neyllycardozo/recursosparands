@@ -29,16 +29,18 @@ export function SuggestionDialog({ trigger }: { trigger: ReactNode }) {
     setError(null);
     setState("loading");
     try {
+      // Google Sheets is the primary destination. Keep Supabase as a
+      // best-effort secondary copy so its availability cannot mask a saved idea.
       await Promise.all([
-        sendSuggestion(parsed.data),
-        sendSuggestionToAppsScript(parsed.data.message, parsed.data.email ?? "").catch(() => undefined),
+        sendSuggestionToAppsScript(parsed.data.message, parsed.data.email ?? ""),
+        sendSuggestion(parsed.data).catch(() => undefined),
       ]);
       setMessage(""); setEmail(""); setConsent(false);
       setState("success");
       setTimeout(() => { setOpen(false); setState("idle"); }, 2500);
     } catch {
       setState("error");
-      setError("No pudimos enviar tu idea. Intenta de nuevo.");
+      setError("No pudimos enviar tu idea a la hoja de cálculo. Intenta de nuevo.");
     }
   }
 
