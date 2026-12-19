@@ -208,13 +208,15 @@
     background: rgb(9 9 9 / 94%);
   }
 
-  .page-bulbs {
+  .page-bulbs-layer {
     contain: paint;
   }
 
   .page-bulb {
-    color: #b99b5e;
-    filter: drop-shadow(0 0 3px rgb(255 173 3 / 16%));
+    color: #ffe19a;
+    filter:
+      drop-shadow(0 0 3px rgb(255 214 115 / 55%))
+      drop-shadow(0 0 9px rgb(255 173 3 / 28%));
   }
 
   .site-nav-link {
