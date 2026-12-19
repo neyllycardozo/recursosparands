@@ -80,29 +80,29 @@
   --paper: #10100f;
   --background: var(--cream);
   --foreground: #f3f0e9;
-  --card: #171614;
+  --card: #17131d;
   --card-foreground: var(--foreground);
-  --popover: #171614;
+  --popover: #17131d;
   --popover-foreground: var(--foreground);
-  --primary: #e9c477;
-  --primary-foreground: #21190c;
-  --secondary: #211f1b;
-  --secondary-foreground: var(--foreground);
-  --muted: #211f1b;
-  --muted-foreground: #b8b2a8;
-  --accent: #2b2418;
-  --accent-foreground: #f3f0e9;
+  --primary: #ffad03;
+  --primary-foreground: #211500;
+  --secondary: #2a1a37;
+  --secondary-foreground: #ffad03;
+  --muted: #211725;
+  --muted-foreground: #bdb4c5;
+  --accent: #2e1d3d;
+  --accent-foreground: #ffad03;
   --destructive: oklch(0.7 0.16 25);
   --destructive-foreground: var(--background);
-  --border: #302d27;
-  --input: #3a352c;
-  --ring: #dcb96f;
-  --warm-start: #f0cf86;
-  --warm-end: #b78a43;
-  --cool-start: #d6ad61;
-  --cool-end: #8b6c3c;
-  --cool-highlight: #ebc979;
-  --eyebrow: #d9b66e;
+  --border: #352a40;
+  --input: #41324e;
+  --ring: #ffad03;
+  --warm-start: #ffad03;
+  --warm-end: #ffad03;
+  --cool-start: #432b55;
+  --cool-end: #291a37;
+  --cool-highlight: #ffad03;
+  --eyebrow: #ffbf43;
   --gradient-warm: linear-gradient(125deg, var(--warm-start), var(--warm-end));
   --gradient-cool: linear-gradient(125deg, var(--cool-start), var(--cool-end));
   --shadow-sticker-value: none;
@@ -119,13 +119,7 @@
   body {
     min-width: 320px;
     background-color: var(--color-background);
-    background-image:
-      radial-gradient(circle, rgb(211 178 108 / 42%) 1px, transparent 1.8px),
-      radial-gradient(circle, rgb(211 178 108 / 24%) 1px, transparent 1.8px),
-      radial-gradient(circle, rgb(211 178 108 / 18%) 1px, transparent 1.8px);
-    background-size: 193px 207px, 281px 249px, 347px 311px;
-    background-position: 17px 31px, 83px 109px, 141px 53px;
-    background-attachment: fixed;
+    
     color: var(--color-foreground);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
@@ -164,7 +158,7 @@
 }
 
 @utility gradient-warm {
-  background: var(--gradient-warm);
+  background: #ffad03;
 }
 @utility gradient-cool {
   background: var(--gradient-cool);
@@ -204,8 +198,23 @@
 }
 
 @layer components {
+  .site-page {
+    min-height: 100vh;
+    overflow: clip;
+    background: #090909;
+  }
+
   .site-header {
-    background: rgb(9 9 9 / 92%);
+    background: rgb(9 9 9 / 94%);
+  }
+
+  .page-bulbs {
+    contain: paint;
+  }
+
+  .page-bulb {
+    color: #b99b5e;
+    filter: drop-shadow(0 0 3px rgb(255 173 3 / 16%));
   }
 
   .site-nav-link {
@@ -227,8 +236,8 @@
   }
 
   .value-card:hover {
-    border-color: rgb(233 196 119 / 48%);
-    background-color: #1c1a16;
+    border-color: rgb(161 111 199 / 55%);
+    background-color: #21172b;
   }
 
   .product-card {
@@ -242,11 +251,12 @@
   }
 
   .about-logo-card {
-    background: linear-gradient(145deg, #191713, #11100f);
+    background: rgb(66 39 88 / 34%);
   }
 
   .suggestion-banner {
-    background: linear-gradient(110deg, #211c14 0%, #1b1813 58%, #211c14 100%);
+    background: linear-gradient(110deg, #2d1d3b 0%, #1e1528 58%, #2d1d3b 100%);
+    border-color: #4a3560;
   }
 
   .site-footer {
