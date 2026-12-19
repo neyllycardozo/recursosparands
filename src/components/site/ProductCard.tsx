@@ -17,7 +17,7 @@ export function ProductCard({ product }: { product: Product }) {
         <span className="grid size-10 shrink-0 place-items-center rounded-lg border border-border bg-accent text-primary">
           <Icon className="size-5" aria-hidden />
         </span>
-        <span className="rounded-full border border-border bg-background/80 px-3 py-1 text-[10px] font-semibold text-muted-foreground">
+        <span className="rounded-full border border-border bg-background/80 px-3 py-1 text-[10px] font-semibold text-primary">
           {statusLabel[product.status]}
         </span>
       </div>
@@ -27,7 +27,7 @@ export function ProductCard({ product }: { product: Product }) {
         <p className="text-xs leading-relaxed text-foreground/90"><strong>Para cuando:</strong> {product.problem}</p>
         <p className="text-xs leading-relaxed text-muted-foreground"><strong className="text-foreground">Te ayuda a:</strong> {product.benefit}</p>
         <div className="mt-auto flex flex-wrap items-center gap-2 pt-2 text-[10px] font-semibold">
-          <span className="rounded-full bg-secondary px-3 py-1.5 text-muted-foreground">{product.format}</span>
+          <span className="rounded-full bg-secondary px-3 py-1.5 text-primary">{product.format}</span>
         </div>
         <ProductPrice product={product} />
         <Link
