@@ -137,8 +137,8 @@ function Index() {
         {/* SOBRE EL PROYECTO */}
         <section id="sobre" className="scroll-mt-20 border-b border-border py-14 md:py-16" aria-labelledby="about-title">
           <div className="site-shell grid items-center gap-8 md:grid-cols-[0.72fr_1.28fr] md:gap-12">
-            <div className="about-logo-card grid min-h-64 place-items-center rounded-2xl border border-border p-8">
-              <img src="/assets/turismo-para-nds.svg" alt="Turismo para NDs, el proyecto de origen" loading="lazy" className="block h-44 w-44 max-w-full object-contain sm:h-48 sm:w-48" />
+            <div className="about-logo-card grid min-h-72 place-items-center rounded-2xl border border-border p-6 sm:p-8">
+              <img src="/assets/turismo-para-nds.svg" alt="Turismo para NDs, el proyecto de origen" loading="lazy" className="block h-56 w-56 max-w-full object-contain sm:h-64 sm:w-64" />
             </div>
             <div>
               <p className="eyebrow">Detrás de Recursos para NDs</p>
