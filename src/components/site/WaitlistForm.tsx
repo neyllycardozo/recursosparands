@@ -25,17 +25,20 @@ export function WaitlistForm({ productSlug, productName }: Props) {
     setError(null);
     setState("loading");
     try {
-      const [r] = await Promise.all([
-        joinWaitlist(parsed.data),
-        sendToAppsScript(productName, parsed.data.email).catch(() => undefined),
+      // Google Sheets is the primary destination for this form. Supabase is
+      // a secondary copy and must not turn a successful sheet submission into
+      // a visible failure.
+      const [dbResult] = await Promise.all([
+        joinWaitlist(parsed.data).catch(() => null),
+        sendToAppsScript(productName, parsed.data.email),
       ]);
-      setAlready(r.alreadyJoined);
+      setAlready(dbResult?.alreadyJoined ?? false);
       setEmail("");
       setState("success");
       void trackWaitlistLead(productSlug);
     } catch {
       setState("error");
-      setError("No pudimos guardar tu registro. Intenta de nuevo en un momento.");
+      setError("No pudimos enviar tu registro a la hoja de cálculo. Intenta de nuevo en un momento.");
     }
   }
 
