@@ -3,7 +3,7 @@ import { CheckCircle2, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { sendSuggestionToAppsScript } from "@/lib/apps-script";
-import { suggestionSchema } from "@/lib/leads";
+import { suggestionSchema, track } from "@/lib/leads";
 
 export function SuggestionDialog({ trigger }: { trigger: ReactNode }) {
   const [open, setOpen] = useState(false);
@@ -15,6 +15,7 @@ export function SuggestionDialog({ trigger }: { trigger: ReactNode }) {
 
   function reset(o: boolean) {
     setOpen(o);
+    if (o) track("open_suggestion");
     if (!o && state === "success") {
       setMessage(""); setEmail(""); setConsent(false); setState("idle");
     }

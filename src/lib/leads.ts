@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { supabase } from "@/integrations/supabase/client";
 
 export const emailSchema = z.string().trim().email("Escribe un correo válido").max(254);
 
@@ -17,10 +18,24 @@ export const suggestionSchema = z
   .refine((d) => !d.email || d.consent, { message: "Marca la casilla si quieres que te escribamos", path: ["consent"] });
 
 /**
- * Event tracking is temporarily paused while Supabase analytics is deferred.
- * Keep the export so existing UI call sites remain compatible without sending
- * click data to a storage provider.
+ * Registra interacciones anónimas de la web. No guarda correos ni el contenido
+ * de formularios; las inscripciones y sugerencias se envían por separado a Sheets.
  */
-export function track(_eventName: string, _target?: string): void {
-  // Intentionally no-op until analytics storage is configured again.
+export function track(eventName: string, target?: string): void {
+  try {
+    void supabase
+      .from("click_events")
+      .insert({
+        event_name: eventName.slice(0, 60),
+        target: target?.slice(0, 120) ?? null,
+      })
+      .then(({ error }) => {
+        if (error) console.warn("[Analytics] No se pudo registrar el clic", error);
+      })
+      .catch((error: unknown) => {
+        console.warn("[Analytics] No se pudo registrar el clic", error);
+      });
+  } catch (error) {
+    console.warn("[Analytics] No se pudo registrar el clic", error);
+  }
 }

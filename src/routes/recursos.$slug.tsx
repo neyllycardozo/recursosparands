@@ -1,9 +1,11 @@
+import { useEffect } from "react";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowLeft, Check } from "lucide-react";
 import { WaitlistForm } from "@/components/site/WaitlistForm";
 import { getCategory, getProduct } from "@/data/catalog";
 import { ProductPrice } from "@/components/site/ProductPrice";
 import { BackgroundBulbs } from "@/components/site/BackgroundBulbs";
+import { track } from "@/lib/leads";
 
 export const Route = createFileRoute("/recursos/$slug")({
   loader: ({ params }) => {
@@ -40,6 +42,10 @@ function ProductPage() {
   const { product: p } = Route.useLoaderData();
   const cat = getCategory(p.category);
   const isAvailable = p.status === "available";
+
+  useEffect(() => {
+    track("product_view", p.slug);
+  }, [p.slug]);
   return (
     <div className="site-page relative isolate">
       <BackgroundBulbs />
