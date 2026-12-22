@@ -1,9 +1,10 @@
 import { useState, type FormEvent } from "react";
+import { Link } from "@tanstack/react-router";
 import { CheckCircle2, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { waitlistSchema } from "@/lib/leads";
 import { trackWaitlistLead } from "@/lib/pixel";
-import { sendToAppsScript } from "@/lib/apps-script";
+import { PRIVACY_NOTICE_VERSION, sendToAppsScript } from "@/lib/apps-script";
 
 type Props = { productSlug: string; productName: string };
 
@@ -25,7 +26,7 @@ export function WaitlistForm({ productSlug, productName }: Props) {
     setState("loading");
     try {
       // Google Sheets is the only storage destination for waitlist registrations.
-      await sendToAppsScript(productName, parsed.data.email);
+      await sendToAppsScript(productName, parsed.data.email, PRIVACY_NOTICE_VERSION);
       setEmail("");
       setState("success");
       void trackWaitlistLead(productSlug);
@@ -71,7 +72,7 @@ export function WaitlistForm({ productSlug, productName }: Props) {
           onChange={(e) => setConsent(e.target.checked)}
           className="mt-0.5 size-5 accent-primary"
         />
-        <span>Acepto recibir correos sobre este recurso. No compartimos tu correo y no pedimos datos de salud.</span>
+        <span>Acepto recibir novedades por correo sobre este recurso. Mi correo y el recurso elegido se guardarán mediante Google Sheets. Consulta la <Link to="/privacidad" className="font-semibold underline underline-offset-2">política de privacidad</Link>.</span>
       </label>
       {error && (
         <p id={`err-${productSlug}`} role="alert" className="text-sm font-medium text-destructive">
