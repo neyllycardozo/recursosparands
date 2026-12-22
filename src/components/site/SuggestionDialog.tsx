@@ -2,7 +2,7 @@ import { useState, type FormEvent, type ReactNode } from "react";
 import { CheckCircle2, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
-import { sendSuggestionToAppsScript } from "@/lib/apps-script";
+import { PRIVACY_NOTICE_VERSION, sendSuggestionToAppsScript } from "@/lib/apps-script";
 import { suggestionSchema, track } from "@/lib/leads";
 
 export function SuggestionDialog({ trigger }: { trigger: ReactNode }) {
@@ -30,7 +30,7 @@ export function SuggestionDialog({ trigger }: { trigger: ReactNode }) {
     setState("loading");
     try {
       // Google Sheets is the only storage destination for suggestions.
-      await sendSuggestionToAppsScript(parsed.data.message, parsed.data.email ?? "");
+      await sendSuggestionToAppsScript(parsed.data.message, parsed.data.email ?? "", parsed.data.consent, PRIVACY_NOTICE_VERSION);
       setMessage(""); setEmail(""); setConsent(false);
       setState("success");
       setTimeout(() => { setOpen(false); setState("idle"); }, 2500);
