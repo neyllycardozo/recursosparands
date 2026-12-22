@@ -27,8 +27,9 @@ export const Route = createFileRoute("/privacidad")({
         <p>
           Recursos para NDs es un proyecto gestionado desde Colombia. La persona titular del
           proyecto decide para qué se utilizan los datos y gestiona las solicitudes relacionadas
-          con ellos. Para consultas, solicitudes de acceso o eliminación, puedes escribir a
-          <a href="https://www.instagram.com/turismoparands/" target="_blank" rel="noopener noreferrer" className="ml-1 font-semibold underline underline-offset-2">@turismoparands en Instagram</a>.
+          con ellos. Para consultas, solicitudes de acceso o eliminación, puedes escribir a{" "}
+          <a href="https://www.instagram.com/turismoparands/" target="_blank" rel="noopener noreferrer" className="font-semibold">@turismoparands</a>{" "}
+          en Instagram.
         </p>
       </section>
 
@@ -101,8 +102,10 @@ export const Route = createFileRoute("/privacidad")({
         </p>
         <p>
           Puedes solicitar acceso, corrección, actualización, eliminación o retirar tu autorización
-          escribiendo a @turismoparands en Instagram. La retirada de la autorización no afecta el
-          tratamiento realizado antes de recibir la solicitud.
+          escribiendo a{" "}
+          <a href="https://www.instagram.com/turismoparands/" target="_blank" rel="noopener noreferrer" className="font-semibold">@turismoparands</a>{" "}
+          en Instagram. La retirada de la autorización no afecta el tratamiento realizado antes de
+          recibir la solicitud.
         </p>
       </section>
 
