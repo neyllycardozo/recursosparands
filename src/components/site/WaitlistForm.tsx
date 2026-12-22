@@ -11,7 +11,7 @@ type Props = { productSlug: string; productName: string };
 export function WaitlistForm({ productSlug, productName }: Props) {
   const [email, setEmail] = useState("");
   const [consent, setConsent] = useState(false);
-  const [state, setState] = useState<"idle" | "loading" | "success" | "error">("idle");
+  const [state, setState] = useState<"idle" | "loading" | "success" | "duplicate" | "error">("idle");
   const [error, setError] = useState<string | null>(null);
 
   async function onSubmit(e: FormEvent) {
@@ -26,7 +26,17 @@ export function WaitlistForm({ productSlug, productName }: Props) {
     setState("loading");
     try {
       // Google Sheets is the only storage destination for waitlist registrations.
-      await sendToAppsScript(productName, parsed.data.email, PRIVACY_NOTICE_VERSION);
+      const result = await sendToAppsScript(
+        productName,
+        parsed.data.email,
+        PRIVACY_NOTICE_VERSION,
+      );
+
+      if (result.status === "duplicate") {
+        setState("duplicate");
+        return;
+      }
+
       setEmail("");
       setState("success");
       void trackWaitlistLead(productSlug);
@@ -44,6 +54,27 @@ export function WaitlistForm({ productSlug, productName }: Props) {
         <p className="mt-1 text-sm">
           Te escribiremos solo para contarte novedades de <strong>{productName}</strong>. Puedes pedir que borremos tu correo cuando quieras.
         </p>
+      </div>
+    );
+  }
+
+  if (state === "duplicate") {
+    return (
+      <div role="status" className="rounded-2xl bg-accent p-5 text-accent-foreground">
+        <CheckCircle2 className="mb-2 size-7 text-cool-highlight" aria-hidden />
+        <p className="font-semibold">¡Ya solicitaste este recurso!</p>
+        <p className="mt-1 text-sm">
+          Ya tenemos registrada tu solicitud de acceso anticipado para este producto. No necesitas volver a enviarla. Puedes seguir explorando los demás recursos.
+        </p>
+        <Button
+          type="button"
+          variant="brand"
+          size="lg"
+          className="mt-4"
+          onClick={() => setState("idle")}
+        >
+          Entendido
+        </Button>
       </div>
     );
   }
