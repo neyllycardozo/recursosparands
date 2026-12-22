@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as PrivacidadRouteImport } from './routes/privacidad'
 import { Route as TerminosRouteImport } from './routes/terminos'
 import { Route as RecursosSlugRouteImport } from './routes/recursos.$slug'
+import { Route as ApiEarlyAccessRouteImport } from './routes/api/early-access'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -34,18 +35,25 @@ const RecursosSlugRoute = RecursosSlugRouteImport.update({
   path: '/recursos/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiEarlyAccessRoute = ApiEarlyAccessRouteImport.update({
+  id: '/api/early-access',
+  path: '/api/early-access',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/privacidad': typeof PrivacidadRoute
   '/terminos': typeof TerminosRoute
   '/recursos/$slug': typeof RecursosSlugRoute
+  '/api/early-access': typeof ApiEarlyAccessRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/privacidad': typeof PrivacidadRoute
   '/terminos': typeof TerminosRoute
   '/recursos/$slug': typeof RecursosSlugRoute
+  '/api/early-access': typeof ApiEarlyAccessRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -53,13 +61,14 @@ export interface FileRoutesById {
   '/privacidad': typeof PrivacidadRoute
   '/terminos': typeof TerminosRoute
   '/recursos/$slug': typeof RecursosSlugRoute
+  '/api/early-access': typeof ApiEarlyAccessRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/privacidad' | '/terminos' | '/recursos/$slug'
+  fullPaths: '/' | '/privacidad' | '/terminos' | '/recursos/$slug' | '/api/early-access'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/privacidad' | '/terminos' | '/recursos/$slug'
-  id: '__root__' | '/' | '/privacidad' | '/terminos' | '/recursos/$slug'
+  to: '/' | '/privacidad' | '/terminos' | '/recursos/$slug' | '/api/early-access'
+  id: '__root__' | '/' | '/privacidad' | '/terminos' | '/recursos/$slug' | '/api/early-access'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -67,6 +76,7 @@ export interface RootRouteChildren {
   PrivacidadRoute: typeof PrivacidadRoute
   TerminosRoute: typeof TerminosRoute
   RecursosSlugRoute: typeof RecursosSlugRoute
+  ApiEarlyAccessRoute: typeof ApiEarlyAccessRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -99,6 +109,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RecursosSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/early-access': {
+      id: '/api/early-access'
+      path: '/api/early-access'
+      fullPath: '/api/early-access'
+      preLoaderRoute: typeof ApiEarlyAccessRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -107,6 +124,7 @@ const rootRouteChildren: RootRouteChildren = {
   PrivacidadRoute: PrivacidadRoute,
   TerminosRoute: TerminosRoute,
   RecursosSlugRoute: RecursosSlugRoute,
+  ApiEarlyAccessRoute: ApiEarlyAccessRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
