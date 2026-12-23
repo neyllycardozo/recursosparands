@@ -7,6 +7,7 @@ import { suggestionSchema, track } from "@/lib/leads";
 import { useI18n } from "@/lib/i18n";
 
 export function SuggestionDialog({ trigger }: { trigger: ReactNode }) {
+  const { t } = useI18n();
   const [open, setOpen] = useState(false);
   const [message, setMessage] = useState("");
   const [email, setEmail] = useState("");
