@@ -715,6 +715,87 @@ const productTranslations: Record<string, Record<"en" | "pt" | "fr", ProductTran
   },
 };
 
+const ptPortugalProducts: Record<string, ProductTranslation> = {
+  "kit-antisobrecarga": {
+    "name": "Kit para Sobrecarga Sensorial",
+    "problem": "Quando há demasiado ruído, luz ou pessoas e não sabe por onde começar a reduzir a intensidade.",
+    "benefit": "Ter um plano visual à mão para reconhecer sinais e escolher o que fazer.",
+    "format": "PDF para imprimir + versão para telemóvel",
+    "description": "Uma proposta de kit para preparar, reconhecer e lidar com momentos de sobrecarga sensorial através de ferramentas simples.",
+    "contents": [
+      "Mapa de sinais precoces",
+      "Cartões «De que preciso agora?»",
+      "Lista de preparação para sair",
+      "Modelo de plano após a sobrecarga"
+    ]
+  },
+  "destraba-el-dia": {
+    "name": "Desbloquear o Dia",
+    "problem": "Tem muitas tarefas pendentes e não consegue começar nenhuma.",
+    "benefit": "Dividir tarefas em pequenos passos e escolher uma para começar.",
+    "format": "PDF editável",
+    "description": "Modelos para ajudar a desbloquear o dia quando surge a paralisia perante as tarefas.",
+    "contents": [
+      "Quadro de tarefas por nível de energia",
+      "Ferramenta para dividir tarefas em microetapas",
+      "Menu para começar rapidamente",
+      "Registo semanal sem culpa"
+    ]
+  },
+  "viajar-a-mi-manera": {
+    "name": "Viajar à Minha Maneira",
+    "problem": "Viajar é entusiasmante, mas a incerteza e as mudanças podem ser desgastantes.",
+    "benefit": "Antecipar a viagem com guias visuais e planos alternativos.",
+    "format": "PDF para imprimir",
+    "description": "Ferramentas inspiradas no Turismo para NDs para planear viagens e passeios com menos surpresas.",
+    "contents": [
+      "Planeador de viagem passo a passo",
+      "Lista de bagagem sensorial",
+      "Guia visual para aeroportos e estações",
+      "Plano B para imprevistos"
+    ]
+  },
+  "bateria-social": {
+    "name": "Bateria Social",
+    "problem": "Chega a meio da semana sem energia e não sabe para onde ela foi.",
+    "benefit": "Perceber quanta energia os seus planos exigem e reservar tempo para descansar.",
+    "format": "PDF para imprimir + versão para telemóvel",
+    "description": "Uma ferramenta visual para cuidar da energia social sem isolamento nem exigências excessivas.",
+    "contents": [
+      "Medidor diário de energia",
+      "Calculadora de planos e eventos",
+      "Menu de recarga",
+      "Frases para sair de um plano"
+    ]
+  },
+  "rutinas-sin-rigidez": {
+    "name": "Rotinas sem Rigidez",
+    "problem": "As rotinas perfeitas duram três dias e depois deixam a pessoa a sentir-se pior.",
+    "benefit": "Criar rotinas com versões mínimas para os dias de pouca energia.",
+    "format": "PDF editável",
+    "description": "Modelos de rotinas que se adaptam a si, e não o contrário.",
+    "contents": [
+      "Rotinas em três níveis de energia",
+      "Cartões de autocuidado básico",
+      "Registo flexível",
+      "Guia para retomar sem culpa"
+    ]
+  },
+  "mi-manual-de-instrucciones": {
+    "name": "O Meu Manual de Instruções",
+    "problem": "É difícil explicar do que precisa no trabalho, em casa ou com amigos.",
+    "benefit": "Criar um documento próprio para partilhar a forma como funciona melhor.",
+    "format": "PDF editável",
+    "description": "Um caderno orientado para se conhecer melhor e comunicar as suas necessidades pelas suas próprias palavras.",
+    "contents": [
+      "Perguntas orientadoras de autoconhecimento",
+      "Modelo de manual pessoal",
+      "Versão curta para partilhar",
+      "Ideias de adaptações a pedir"
+    ]
+  }
+};
+
 const categoryTranslations: Record<string, Record<"en" | "pt" | "fr", { name: string; description: string }>> = {
   organizacion: {
     en: { name: "Organisation and tasks", description: "Getting started, prioritising and finishing without fighting your brain." },
@@ -761,7 +842,9 @@ export function getText(locale: Locale, key: string): string {
 export function localizeProduct(product: Product, locale: Locale) {
   if (locale === "es") return product;
   const language = locale === "pt-BR" || locale === "pt-PT" ? "pt" : locale;
-  const translation = productTranslations[product.slug]?.[language];
+  const translation = locale === "pt-PT"
+    ? ptPortugalProducts[product.slug]
+    : productTranslations[product.slug]?.[language];
   if (!translation) return product;
   return {
     ...product,
