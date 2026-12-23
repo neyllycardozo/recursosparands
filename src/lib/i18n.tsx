@@ -477,8 +477,6 @@ const messages: Record<"es" | "en" | "pt" | "fr", MessageSet> = {
     "error.home": "Ir para o início",
     "privacy.languageNote": "Esta tradução é fornecida para facilitar a leitura. A política original foi redigida em espanhol; em caso de diferença de interpretação, prevalecerá a versão em espanhol. Estas informações não substituem uma revisão jurídica para o seu país.",
     "terms.languageNote": "Esta tradução é fornecida para facilitar a leitura. A versão original em espanhol prevalece em caso de diferença de interpretação. Os termos definitivos serão publicados antes da abertura das vendas.",
-    "privacy.languageNote": "Esta tradução é fornecida para facilitar a leitura. A política original está redigida em espanhol; se houver alguma diferença de interpretação, prevalecerá a versão em espanhol. Estas informações não substituem uma revisão jurídica para Portugal.",
-  "terms.languageNote": "Esta tradução é fornecida para facilitar a leitura. A versão original em espanhol prevalece em caso de diferença de interpretação. Os termos definitivos serão publicados antes da abertura das vendas.",
     "privacy.versionLabel": "Versão",
     "privacy.metaDescription": "Como Recursos para NDs recolhe e utiliza os dados da lista de espera e das sugestões.",
     "terms.metaDescription": "Condições de utilização de Recursos para NDs durante a fase de pré-lançamento.",
@@ -679,6 +677,8 @@ const messages: Record<"es" | "en" | "pt" | "fr", MessageSet> = {
 };
 
 const ptPortugal: MessageSet = {
+  "privacy.languageNote": "Esta tradução é fornecida para facilitar a leitura. A política original está redigida em espanhol; se houver alguma diferença de interpretação, prevalecerá a versão em espanhol. Estas informações não substituem uma revisão jurídica para Portugal.",
+  "terms.languageNote": "Esta tradução é fornecida para facilitar a leitura. A versão original em espanhol prevalece em caso de diferença de interpretação. Os termos definitivos serão publicados antes da abertura das vendas.",
   "hero.description": "Recursos práticos para se organizar, cuidar da sua energia e fazer as coisas à sua maneira. Criados tendo em conta diferentes formas de experienciar o mundo.",
   "faq.a4": "Sim. Todos os ficheiros podem ser abertos e lidos no telemóvel. Nos recursos indicados na página do produto, incluiremos também uma versão adaptada ao ecrã do telemóvel, em formato vertical e com texto confortável, além do PDF para impressão.",
   "faq.a5": "As compras serão feitas através da Hotmart. As vendas ainda não estão abertas. Quando um recurso estiver disponível, terá acesso através da Hotmart e a página do produto explicará o formato de entrega.",
