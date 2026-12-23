@@ -83,10 +83,10 @@ export function CookieBanner() {
 
         <div className="mt-5 flex flex-wrap items-center gap-3">
           <Button type="button" variant="brand" size="xl" onClick={() => void decide("accepted")}>
-            Aceptar todas
+{t("cookie.accept")}
           </Button>
           <Button type="button" variant="sun" size="xl" onClick={() => void decide("rejected")}>
-            Rechazar
+{t("cookie.reject")}
           </Button>
           {configuring ? (
             <Button
@@ -95,7 +95,7 @@ export function CookieBanner() {
               size="xl"
               onClick={() => void decide(allowAds ? "accepted" : "rejected")}
             >
-              Guardar selección
+{t("cookie.save")}
             </Button>
           ) : (
             <button
@@ -103,14 +103,14 @@ export function CookieBanner() {
               onClick={() => setConfiguring(true)}
               className="text-sm font-semibold underline underline-offset-4 hover:text-foreground"
             >
-              Configurar cookies
+{t("cookie.configure")}
             </button>
           )}
           <Link
             to="/privacidad"
             className="text-sm font-semibold underline underline-offset-4 hover:text-foreground"
           >
-            Política de privacidad
+{t("privacy.link")}
           </Link>
         </div>
       </section>
