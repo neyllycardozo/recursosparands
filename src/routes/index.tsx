@@ -57,7 +57,7 @@ function Index() {
     <div className="site-page relative isolate">
       <BackgroundBulbs />
       <header className="site-header sticky top-0 z-40 border-b border-border backdrop-blur">
-        <div className="site-shell flex min-h-16 items-center justify-between gap-4 py-2">
+        <div className="site-shell flex min-h-16 flex-wrap items-center justify-between gap-3 py-2">
           <Logo />
           <nav aria-label="Principal" className="hidden items-center gap-8 text-sm font-semibold md:flex">
             <Link to="/" hash="recursos" className="site-nav-link">{t("nav.resources")}</Link>
@@ -145,7 +145,7 @@ function Index() {
         <section id="sobre" className="scroll-mt-20 border-b border-border py-14 md:py-16" aria-labelledby="about-title">
           <div className="site-shell grid items-center gap-8 md:grid-cols-[0.72fr_1.28fr] md:gap-12">
             <div className="about-logo-card grid min-h-72 place-items-center rounded-2xl border border-border p-6 sm:p-8">
-              <img src="/assets/turismo-para-nds.svg" alt="Turismo para NDs, el proyecto de origen" loading="lazy" className="block h-56 w-56 max-w-full object-contain sm:h-64 sm:w-64" />
+              <img src="/assets/turismo-para-nds.svg" alt={t("about.logoAlt")} loading="lazy" className="block h-56 w-56 max-w-full object-contain sm:h-64 sm:w-64" />
             </div>
             <div>
               <p className="eyebrow">{t("about.eyebrow")}</p>
