@@ -9,7 +9,9 @@ import { useI18n } from "@/lib/i18n";
 
 type Props = { productSlug: string; productName: string; displayProductName?: string };
 
-export function WaitlistForm({ productSlug, productName }: Props) {
+export function WaitlistForm({ productSlug, productName, displayProductName }: Props) {
+  const { t } = useI18n();
+  const visibleProductName = displayProductName ?? productName;
   const [email, setEmail] = useState("");
   const [consent, setConsent] = useState(false);
   const [state, setState] = useState<"idle" | "loading" | "success" | "duplicate" | "error">("idle");
