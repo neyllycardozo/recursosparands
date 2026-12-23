@@ -5,8 +5,9 @@ import { Button } from "@/components/ui/button";
 import { waitlistSchema } from "@/lib/leads";
 import { trackWaitlistLead } from "@/lib/pixel";
 import { PRIVACY_NOTICE_VERSION, sendToAppsScript } from "@/lib/apps-script";
+import { useI18n } from "@/lib/i18n";
 
-type Props = { productSlug: string; productName: string };
+type Props = { productSlug: string; productName: string; displayProductName?: string };
 
 export function WaitlistForm({ productSlug, productName }: Props) {
   const [email, setEmail] = useState("");
@@ -24,7 +25,7 @@ export function WaitlistForm({ productSlug, productName }: Props) {
 
     const parsed = waitlistSchema.safeParse({ email, productSlug, consent });
     if (!parsed.success) {
-      setError(parsed.error.issues[0]?.message ?? "Revisa los datos");
+      setError(t("form.validation"));
       return;
     }
     setError(null);
@@ -48,7 +49,7 @@ export function WaitlistForm({ productSlug, productName }: Props) {
       void trackWaitlistLead(productSlug);
     } catch {
       setState("error");
-      setError("No pudimos enviar tu registro a la hoja de cálculo. Intenta de nuevo en un momento.");
+      setError("{t("form.error")}");
     }
   }
 
@@ -56,9 +57,9 @@ export function WaitlistForm({ productSlug, productName }: Props) {
     return (
       <div role="status" className="rounded-2xl bg-accent p-5 text-accent-foreground">
         <CheckCircle2 className="mb-2 size-7 text-cool-highlight" aria-hidden />
-        <p className="font-semibold">¡Listo! Quedaste registrado en la lista de acceso anticipado.</p>
+        <p className="font-semibold">{t("form.success")}</p>
         <p className="mt-1 text-sm">
-          Te escribiremos solo para contarte novedades de <strong>{productName}</strong>. Puedes pedir que borremos tu correo cuando quieras.
+          {t("form.successDetail").replace("{product}", visibleProductName)}
         </p>
       </div>
     );
@@ -68,9 +69,9 @@ export function WaitlistForm({ productSlug, productName }: Props) {
     return (
       <div role="status" className="rounded-2xl bg-accent p-5 text-accent-foreground">
         <CheckCircle2 className="mb-2 size-7 text-cool-highlight" aria-hidden />
-        <p className="font-semibold">¡Ya solicitaste este recurso!</p>
+        <p className="font-semibold">{t("form.duplicateTitle")}</p>
         <p className="mt-1 text-sm">
-          Ya tenemos registrada tu solicitud de acceso anticipado para este producto. No necesitas volver a enviarla. Puedes seguir explorando los demás recursos.
+          {t("form.duplicateDetail")}
         </p>
         <Button
           type="button"
@@ -123,7 +124,7 @@ export function WaitlistForm({ productSlug, productName }: Props) {
           onChange={(e) => setConsent(e.target.checked)}
           className="mt-0.5 size-5 accent-primary"
         />
-        <span>Acepto recibir novedades por correo sobre este recurso. Mi correo y el recurso elegido se guardarán mediante Google Sheets. Consulta la <Link to="/privacidad" className="font-semibold underline underline-offset-2">política de privacidad</Link>.</span>
+        <span>{t("form.consent")} <Link to="/privacidad" className="font-semibold underline underline-offset-2">{t("form.privacy")}</Link>.</span>
       </label>
       {error && (
         <p id={`err-${productSlug}`} role="alert" className="text-sm font-medium text-destructive">
@@ -131,7 +132,7 @@ export function WaitlistForm({ productSlug, productName }: Props) {
         </p>
       )}
       <Button type="submit" variant="brand" size="xl" className="w-full" disabled={state === "loading"}>
-        {state === "loading" ? <><Loader2 className="animate-spin" aria-hidden /> Guardando…</> : "Quiero acceso anticipado"}
+        {state === "loading" ? <><Loader2 className="animate-spin" aria-hidden /> {t("form.saving")}</> : t("form.submit")}
       </Button>
     </form>
   );
