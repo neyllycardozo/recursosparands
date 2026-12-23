@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
+import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import type { Category, Product } from "@/data/catalog";
 
 export type Locale = "es" | "en" | "pt-BR" | "pt-PT" | "fr";
@@ -822,14 +822,20 @@ export function I18nProvider({ children }: { children: ReactNode }) {
   const [locale, setLocaleState] = useState<Locale>("es");
 
   useEffect(() => {
-    setLocaleState(detectLocale());
+    const detected = detectLocale();
+    setLocaleState(detected);
+    try {
+      window.localStorage.setItem("rpn:locale", detected);
+    } catch {
+      // The detected language remains active for this visit.
+    }
   }, []);
 
   useEffect(() => {
     document.documentElement.lang = locale;
   }, [locale]);
 
-  const setLocale = (nextLocale: Locale) => {
+  const setLocale = useCallback((nextLocale: Locale) => {
     setLocaleState(nextLocale);
     try {
       window.localStorage.setItem("rpn:locale", nextLocale);
@@ -840,7 +846,7 @@ export function I18nProvider({ children }: { children: ReactNode }) {
     url.searchParams.set("lang", nextLocale);
     window.history.replaceState(window.history.state, "", url);
     document.documentElement.lang = nextLocale;
-  };
+  }, []);
 
   const value = useMemo<I18nContextValue>(() => ({
     locale,
@@ -848,7 +854,7 @@ export function I18nProvider({ children }: { children: ReactNode }) {
     t: (key) => getText(locale, key),
     product: (item) => localizeProduct(item, locale),
     category: (item) => localizeCategory(item, locale),
-  }), [locale]);
+  }), [locale, setLocale]);
 
   return <I18nContext.Provider value={value}>{children}</I18nContext.Provider>;
 }
