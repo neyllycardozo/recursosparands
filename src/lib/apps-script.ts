@@ -16,6 +16,7 @@ export async function sendToAppsScript(
   recurso: string,
   correo: string,
   versionAviso: string = PRIVACY_NOTICE_VERSION,
+  website = "",
 ): Promise<WaitlistSubmissionResult> {
   const response = await fetch("/api/early-access", {
     method: "POST",
@@ -26,6 +27,7 @@ export async function sendToAppsScript(
       correo,
       consentimiento: true,
       versionAviso,
+      website,
     }),
   });
 
