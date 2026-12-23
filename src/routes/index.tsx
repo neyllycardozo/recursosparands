@@ -74,7 +74,7 @@ function Index() {
               </p>
               <div className="mt-7 flex flex-wrap gap-3">
                 <Link to="/" hash="recursos" onClick={() => track("hero_explore")} className={buttonVariants({ variant: "line", size: "xl" })}>
-                  Explorar recursos <ArrowDown aria-hidden />
+                  {t("nav.explore")} <ArrowDown aria-hidden />
                 </Link>
                 <NeedFinder trigger={<Button variant="soft" size="xl"><Compass aria-hidden /> {t("hero.finder")}</Button>} />
               </div>
@@ -149,7 +149,7 @@ function Index() {
               </div>
               <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" onClick={() => track("instagram_click")}
                 className={cn(buttonVariants({ variant: "line", size: "lg" }), "mt-5")}>
-                Seguir a @turismoparands <ArrowUpRight aria-hidden />
+                {t("about.follow")} <ArrowUpRight aria-hidden />
               </a>
             </div>
           </div>
