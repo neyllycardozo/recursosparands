@@ -49,7 +49,7 @@ export function WaitlistForm({ productSlug, productName }: Props) {
       void trackWaitlistLead(productSlug);
     } catch {
       setState("error");
-      setError("{t("form.error")}");
+      setError(t("form.error"));
     }
   }
 
@@ -80,7 +80,7 @@ export function WaitlistForm({ productSlug, productName }: Props) {
           className="mt-4"
           onClick={() => setState("idle")}
         >
-          Entendido
+          {t("form.understood")}
         </Button>
       </div>
     );
@@ -93,7 +93,7 @@ export function WaitlistForm({ productSlug, productName }: Props) {
         aria-hidden="true"
         className="pointer-events-none absolute -left-[10000px] top-auto h-px w-px overflow-hidden"
       >
-        <label htmlFor={`website-${productSlug}`}>Deja este campo vacío</label>
+        <label htmlFor={`website-${productSlug}`}>{t("form.trap")}</label>
         <input
           id={`website-${productSlug}`}
           name="website"
@@ -103,7 +103,7 @@ export function WaitlistForm({ productSlug, productName }: Props) {
         />
       </div>
       <label htmlFor={`email-${productSlug}`} className="block text-sm font-semibold">
-        Tu correo
+        {t("form.email")}
       </label>
       <input
         id={`email-${productSlug}`}
