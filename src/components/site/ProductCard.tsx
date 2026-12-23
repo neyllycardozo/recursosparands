@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, FileText } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
-import { getCategory, statusLabel, type Product } from "@/data/catalog";
+import { getCategory, type Product } from "@/data/catalog";
 import { ProductPrice } from "@/components/site/ProductPrice";
 import { track } from "@/lib/leads";
 import { cn } from "@/lib/utils";
