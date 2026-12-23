@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { useEffect } from "react";
 import { ArrowDown, ArrowUpRight, Clock3, Compass, Instagram, SlidersHorizontal, Sparkles } from "lucide-react";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
@@ -44,7 +45,14 @@ function getFaqs(t: (key: string) => string): [string, string][] {
 }
 
 function Index() {
-  const { t, product } = useI18n();
+  const { t, product, locale } = useI18n();
+  useEffect(() => {
+    const title = `${t("catalog.title")} · Recursos para NDs`;
+    document.title = title;
+    document.querySelector('meta[name="description"]')?.setAttribute("content", t("catalog.description"));
+    document.querySelector('meta[property="og:title"]')?.setAttribute("content", title);
+    document.querySelector('meta[property="og:description"]')?.setAttribute("content", t("catalog.description"));
+  }, [locale, t]);
   return (
     <div className="site-page relative isolate">
       <BackgroundBulbs />
