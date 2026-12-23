@@ -8,7 +8,7 @@ export const Route = createFileRoute("/terminos")({
     meta: [
       { title: "Términos y condiciones · Recursos para NDs" },
       { name: "description", content: "Condiciones de uso de Recursos para NDs durante la etapa de prelanzamiento." },
-      { property: "og:title", content: "Terms and conditions · Recursos para NDs" },
+      { property: "og:title", content: "Términos y condiciones · Recursos para NDs" },
       { property: "og:description", content: "Condiciones de uso durante la etapa de prelanzamiento." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
