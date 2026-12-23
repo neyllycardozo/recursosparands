@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { openCookieSettings } from "@/components/site/CookieBanner";
 import { LanguageSwitcher } from "@/components/site/LanguageSwitcher";
@@ -8,10 +9,10 @@ import { PRIVACY_NOTICE_VERSION } from "@/lib/apps-script";
 export const Route = createFileRoute("/privacidad")({
   head: () => ({
     meta: [
-      { title: "Privacy policy · Recursos para NDs" },
-      { name: "description", content: "How Recursos para NDs collects and uses waitlist and suggestion data." },
+      { title: "Política de privacidad · Recursos para NDs" },
+      { name: "description", content: "Cómo Recursos para NDs recopila y utiliza los datos de la lista de espera y las sugerencias." },
       { property: "og:title", content: "Privacy policy · Recursos para NDs" },
-      { property: "og:description", content: "Information about data processing at Recursos para NDs." },
+      { property: "og:description", content: "Información sobre el tratamiento de datos en Recursos para NDs." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
@@ -20,7 +21,14 @@ export const Route = createFileRoute("/privacidad")({
 });
 
 function PrivacyPage() {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
+  useEffect(() => {
+    const title = t("privacy.title") + " · Recursos para NDs";
+    document.title = title;
+    document.querySelector('meta[name="description"]')?.setAttribute("content", t("privacy.metaDescription"));
+    document.querySelector('meta[property="og:title"]')?.setAttribute("content", title);
+    document.querySelector('meta[property="og:description"]')?.setAttribute("content", t("privacy.metaDescription"));
+  }, [locale, t]);
   return (
     <article className="mx-auto max-w-3xl space-y-5 px-5 py-16 text-base leading-relaxed text-foreground">
       <div className="flex items-center justify-between gap-4">
@@ -28,7 +36,7 @@ function PrivacyPage() {
         <LanguageSwitcher compact />
       </div>
       <h1 className="font-display text-4xl sm:text-5xl">{t("privacy.title")}</h1>
-      <p className="text-sm text-muted-foreground">{t("privacy.updated")} · Versión {PRIVACY_NOTICE_VERSION}</p>
+      <p className="text-sm text-muted-foreground">{t("privacy.updated")} · {t("privacy.versionLabel")} {PRIVACY_NOTICE_VERSION}</p>
       <p className="rounded-xl border border-border bg-accent p-4 text-sm">{t("privacy.languageNote")}</p>
 
       <section className="space-y-2">
