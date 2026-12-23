@@ -174,7 +174,7 @@ function Index() {
               </p>
               <div className="mt-6 flex flex-col items-start gap-3 text-sm font-semibold text-muted-foreground">
                 <button type="button" onClick={openCookieSettings} className="underline underline-offset-4 hover:text-foreground">
-                  Preferencias de cookies
+                  {t("cookies.preferences")}
                 </button>
                 <Link to="/privacidad" className="underline underline-offset-4 hover:text-foreground">{t("privacy.link")}</Link>
                 <Link to="/terminos" className="underline underline-offset-4 hover:text-foreground">{t("terms.link")}</Link>
