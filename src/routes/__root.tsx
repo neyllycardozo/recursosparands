@@ -124,20 +124,22 @@ function RootShell({ children }: { children: ReactNode }) {
 }
 
 function RootComponent() {
+  return <I18nProvider><RootContent /></I18nProvider>;
+}
+
+function RootContent() {
   const { queryClient } = Route.useRouteContext();
   const { t } = useI18n();
-  const skipText = t("cookie.skip");
 
   useEffect(() => {
     void initPixel();
   }, []);
 
-
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-primary focus:px-4 focus:py-2 focus:text-primary-foreground">
-        {skipText}
+        {t("cookie.skip")}
       </a>
       <main id="main">
         <Outlet />
