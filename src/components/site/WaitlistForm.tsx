@@ -14,9 +14,14 @@ export function WaitlistForm({ productSlug, productName }: Props) {
   const [state, setState] = useState<"idle" | "loading" | "success" | "duplicate" | "error">("idle");
   const [error, setError] = useState<string | null>(null);
 
-  async function onSubmit(e: FormEvent) {
+  async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     if (state === "loading") return;
+
+    // Honeypot: si un bot completa este campo invisible, no enviamos el registro.
+    const website = String(new FormData(e.currentTarget).get("website") ?? "");
+    if (website.trim()) return;
+
     const parsed = waitlistSchema.safeParse({ email, productSlug, consent });
     if (!parsed.success) {
       setError(parsed.error.issues[0]?.message ?? "Revisa los datos");
@@ -30,6 +35,7 @@ export function WaitlistForm({ productSlug, productName }: Props) {
         productName,
         parsed.data.email,
         PRIVACY_NOTICE_VERSION,
+        website,
       );
 
       if (result.status === "duplicate") {
@@ -81,6 +87,20 @@ export function WaitlistForm({ productSlug, productName }: Props) {
 
   return (
     <form onSubmit={onSubmit} noValidate className="space-y-3">
+      {/* Campo trampa: queda fuera de la pantalla y fuera del recorrido del teclado. */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -left-[10000px] top-auto h-px w-px overflow-hidden"
+      >
+        <label htmlFor={`website-${productSlug}`}>Deja este campo vacío</label>
+        <input
+          id={`website-${productSlug}`}
+          name="website"
+          type="text"
+          tabIndex={-1}
+          autoComplete="off"
+        />
+      </div>
       <label htmlFor={`email-${productSlug}`} className="block text-sm font-semibold">
         Tu correo
       </label>

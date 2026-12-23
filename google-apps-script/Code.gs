@@ -17,6 +17,17 @@ function doPost(e) {
     return jsonResponse({ status: "error", message: "La solicitud no es válida." });
   }
 
+  // Segunda validación del honeypot para impedir que se omita la ruta web.
+  // Las sugerencias usan otro formulario y no se ven afectadas.
+  if (data.tipo !== "sugerencia") {
+    if (data.website !== undefined && typeof data.website !== "string") {
+      return jsonResponse({ status: "error", message: "La solicitud no es válida." });
+    }
+    if (typeof data.website === "string" && data.website.trim() !== "") {
+      return jsonResponse({ status: "error", message: "La solicitud no es válida." });
+    }
+  }
+
   const lock = LockService.getScriptLock();
   if (!lock.tryLock(10000)) {
     return jsonResponse({ status: "error", message: "El formulario está ocupado. Intenta de nuevo." });
