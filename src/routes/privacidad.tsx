@@ -11,7 +11,7 @@ export const Route = createFileRoute("/privacidad")({
     meta: [
       { title: "Política de privacidad · Recursos para NDs" },
       { name: "description", content: "Cómo Recursos para NDs recopila y utiliza los datos de la lista de espera y las sugerencias." },
-      { property: "og:title", content: "Privacy policy · Recursos para NDs" },
+      { property: "og:title", content: "Política de privacidad · Recursos para NDs" },
       { property: "og:description", content: "Información sobre el tratamiento de datos en Recursos para NDs." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
