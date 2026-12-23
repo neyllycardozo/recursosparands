@@ -37,7 +37,7 @@ export function SuggestionDialog({ trigger }: { trigger: ReactNode }) {
       setTimeout(() => { setOpen(false); setState("idle"); }, 2500);
     } catch {
       setState("error");
-      setError("{t("suggest.error")}");
+      setError(t("suggest.error"));
     }
   }
 
