@@ -7,6 +7,8 @@ import { NeedFinder } from "@/components/site/NeedFinder";
 import { SuggestionDialog } from "@/components/site/SuggestionDialog";
 import { BackgroundBulbs } from "@/components/site/BackgroundBulbs";
 import { Logo } from "@/components/site/SiteHeader";
+import { LanguageSwitcher } from "@/components/site/LanguageSwitcher";
+import { useI18n } from "@/lib/i18n";
 import { openCookieSettings } from "@/components/site/CookieBanner";
 import { products, INSTAGRAM_URL } from "@/data/catalog";
 import { track } from "@/lib/leads";
@@ -29,19 +31,20 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-const faqs: [string, string][] = [
-  ["¿Qué es Recursos para NDs?", "Una tienda de recursos digitales derivada de Turismo para NDs, con herramientas prácticas para situaciones cotidianas: organización, energía, necesidades sensoriales, rutinas y viajes."],
-  ["¿Necesito un diagnóstico para utilizar los recursos?", "No. Son para cualquier persona a la que le sirvan, tenga diagnóstico, sospecha o simplemente sienta que las herramientas tradicionales no le funcionan."],
-  ["¿Los productos son físicos o digitales?", "Todos son digitales. Cada ficha indica si el recurso es descargable, imprimible o editable."],
-  ["¿Puedo utilizar los recursos desde mi celular?", "Sí. Todos los archivos se pueden abrir y leer desde el celular, y en los recursos donde la ficha lo indique incluiremos además una versión diseñada específicamente para pantalla móvil (con formato vertical y letra cómoda) junto al PDF imprimible."],
-  ["¿Cómo recibiré mi compra?", "Las compras se harán a través de Hotmart. Por ahora no hay ventas abiertas: cuando un recurso esté disponible, recibirás el acceso por Hotmart y su ficha explicará en qué formato se entrega."],
-  ["¿Los recursos sustituyen la atención profesional?", "No. Son herramientas de apoyo para el día a día y no reemplazan diagnóstico, terapia ni atención médica o psicológica."],
-  ["¿Cómo puedo sugerir una nueva herramienta?", "Usa el botón “Sugerir una idea” en esta página. Leemos todas las propuestas."],
-];
-
-
+function getFaqs(t: (key: string) => string): [string, string][] {
+  return [
+  [t("faq.q1"), t("faq.a1")],
+  [t("faq.q2"), t("faq.a2")],
+  [t("faq.q3"), t("faq.a3")],
+  [t("faq.q4"), t("faq.a4")],
+  [t("faq.q5"), t("faq.a5")],
+  [t("faq.q6"), t("faq.a6")],
+  [t("faq.q7"), t("faq.a7")],
+  ];
+}
 
 function Index() {
+  const { t, product } = useI18n();
   return (
     <div className="site-page relative isolate">
       <BackgroundBulbs />
@@ -49,11 +52,11 @@ function Index() {
         <div className="site-shell flex min-h-16 items-center justify-between gap-4 py-2">
           <Logo />
           <nav aria-label="Principal" className="hidden items-center gap-8 text-sm font-semibold md:flex">
-            <Link to="/" hash="recursos" className="site-nav-link">Recursos</Link>
-            <Link to="/" hash="sobre" className="site-nav-link">Sobre el proyecto</Link>
-            <Link to="/" hash="preguntas" className="site-nav-link">Preguntas frecuentes</Link>
+            <Link to="/" hash="recursos" className="site-nav-link">{t("nav.resources")}</Link>
+            <Link to="/" hash="sobre" className="site-nav-link">{t("nav.about")}</Link>
+            <Link to="/" hash="preguntas" className="site-nav-link">{t("nav.faq")}</Link>
           </nav>
-          <SuggestionDialog trigger={<Button variant="soft" size="lg">Sugerir una idea <ArrowUpRight aria-hidden /></Button>} />
+          <div className="flex items-center gap-2"><LanguageSwitcher compact /><SuggestionDialog trigger={<Button variant="soft" size="lg">{t("suggest.button")} <ArrowUpRight aria-hidden /></Button>} /></div>
         </div>
       </header>
 
@@ -62,25 +65,25 @@ function Index() {
         <section className="border-b border-border">
           <div className="site-shell grid items-center gap-10 py-12 md:grid-cols-[minmax(0,1.12fr)_minmax(300px,0.88fr)] md:gap-12 md:py-16 lg:py-20">
             <div className="min-w-0">
-              <p className="eyebrow">¡Hola, cerebro diferente!</p>
+              <p className="eyebrow">{t("hero.eyebrow")}</p>
               <h1 className="font-display mt-4 max-w-3xl text-5xl text-foreground sm:text-6xl lg:text-[4.25rem]">
-                Herramientas para una vida que funcione <span className="text-cool-highlight">contigo</span>, no contra ti.
+                {t("hero.titleStart")} <span className="text-cool-highlight">{t("hero.titleHighlight")}</span>{t("hero.titleEnd")}
               </h1>
               <p className="mt-5 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-                Recursos prácticos para organizarte, cuidar tu energía y hacer las cosas a tu manera. Diseñados pensando en las distintas formas de experimentar el mundo.
+                {t("hero.description")}
               </p>
               <div className="mt-7 flex flex-wrap gap-3">
                 <Link to="/" hash="recursos" onClick={() => track("hero_explore")} className={buttonVariants({ variant: "line", size: "xl" })}>
                   Explorar recursos <ArrowDown aria-hidden />
                 </Link>
-                <NeedFinder trigger={<Button variant="soft" size="xl"><Compass aria-hidden /> Descubrir qué necesito</Button>} />
+                <NeedFinder trigger={<Button variant="soft" size="xl"><Compass aria-hidden /> {t("hero.finder")}</Button>} />
               </div>
             </div>
             <div className="hero-illustration relative mx-auto w-full max-w-[470px] overflow-hidden rounded-3xl border border-border bg-card p-7 sm:p-8">
               <div aria-hidden className="absolute inset-10 rounded-full border border-border" />
               <div aria-hidden className="absolute inset-16 rounded-full bg-accent/60" />
               <img src="/assets/avatar-transparent.png" alt="" aria-hidden className="relative mx-auto h-auto w-56 sm:w-72" />
-              <span className="eyebrow absolute bottom-5 left-5 rounded-md border border-border bg-background/90 px-3 py-1.5">A tu manera</span>
+              <span className="eyebrow absolute bottom-5 left-5 rounded-md border border-border bg-background/90 px-3 py-1.5">{t("hero.tag")}</span>
             </div>
           </div>
         </section>
@@ -90,18 +93,18 @@ function Index() {
           <div className="site-shell">
             <div className="grid gap-5 md:grid-cols-2 md:items-end">
               <div>
-                <p className="eyebrow">Menos exigencias, más apoyo</p>
-                <h2 className="font-display mt-3 max-w-2xl text-4xl sm:text-5xl">No necesitas otra lista de cosas que deberías hacer.</h2>
+                <p className="eyebrow">{t("value.eyebrow")}</p>
+                <h2 className="font-display mt-3 max-w-2xl text-4xl sm:text-5xl">{t("value.title")}</h2>
               </div>
               <p className="max-w-lg text-base leading-relaxed text-muted-foreground md:justify-self-end">
-                Estos recursos buscan facilitar tareas específicas con herramientas visuales, instrucciones claras y opciones flexibles. Tú decides qué usar.
+                {t("value.description")}
               </p>
             </div>
             <div className="mt-8 grid gap-3 md:grid-cols-3">
               {[
-                { t: "Para la vida cotidiana", d: "Recursos centrados en situaciones reales.", Icon: Sparkles },
-                { t: "Flexibles", d: "Usa únicamente las herramientas que te sirvan.", Icon: SlidersHorizontal },
-                { t: "A tu ritmo", d: "Sin obligación de completar todo ni seguir una rutina perfecta.", Icon: Clock3 },
+                { t: t("value.daily"), d: t("value.dailyDesc"), Icon: Sparkles },
+                { t: t("value.flexible"), d: t("value.flexibleDesc"), Icon: SlidersHorizontal },
+                { t: t("value.pace"), d: t("value.paceDesc"), Icon: Clock3 },
               ].map(({ t, d, Icon }) => (
                 <article key={t} className="value-card rounded-xl border border-border bg-card p-5">
                   <Icon className="size-5 text-primary" aria-hidden />
@@ -116,16 +119,16 @@ function Index() {
         {/* CATÁLOGO */}
         <section id="recursos" className="scroll-mt-20 border-b border-border py-14 md:py-16" aria-labelledby="prod-title">
           <div className="site-shell">
-            <p className="eyebrow">Herramientas digitales</p>
-            <h2 id="prod-title" className="font-display mt-3 text-4xl sm:text-5xl">Recursos para la vida real</h2>
+            <p className="eyebrow">{t("catalog.eyebrow")}</p>
+            <h2 id="prod-title" className="font-display mt-3 text-4xl sm:text-5xl">{t("catalog.title")}</h2>
             <p className="mt-3 max-w-xl text-base leading-relaxed text-muted-foreground">
-              Herramientas digitales para situaciones concretas, sin fórmulas mágicas ni exigencias imposibles.
+              {t("catalog.description")}
             </p>
             <p className="mt-3 inline-flex rounded-full border border-border bg-accent px-3 py-1.5 text-xs font-semibold text-primary">
-              Próximos lanzamientos · Acceso anticipado sin costo ni compromiso
+              {t("catalog.launch")}
             </p>
             <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {products.map((p) => <ProductCard key={p.slug} product={p} />)}
+              {products.map((p) => <ProductCard key={p.slug} product={product(p)} />)}
             </div>
           </div>
         </section>
@@ -137,12 +140,12 @@ function Index() {
               <img src="/assets/turismo-para-nds.svg" alt="Turismo para NDs, el proyecto de origen" loading="lazy" className="block h-56 w-56 max-w-full object-contain sm:h-64 sm:w-64" />
             </div>
             <div>
-              <p className="eyebrow">Detrás de Recursos para NDs</p>
-              <h2 id="about-title" className="font-display mt-3 max-w-2xl text-4xl sm:text-5xl">Un proyecto que nace de Turismo para NDs</h2>
+              <p className="eyebrow">{t("about.eyebrow")}</p>
+              <h2 id="about-title" className="font-display mt-3 max-w-2xl text-4xl sm:text-5xl">{t("about.title")}</h2>
               <div className="mt-5 max-w-3xl space-y-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
-                <p>Recursos para NDs surge de Turismo para NDs, un proyecto de divulgación sobre neurodivergencia y accesibilidad que busca explorar formas de hacer que las experiencias cotidianas sean más accesibles.</p>
-                <p>Esta nueva etapa amplía esa idea con recursos prácticos relacionados con la organización, la energía, las necesidades sensoriales y otras situaciones de la vida diaria.</p>
-                <p>El objetivo es desarrollar herramientas que partan de necesidades reales y seguir explorando qué recursos pueden resultar útiles para la comunidad.</p>
+                <p>{t("about.p1")}</p>
+                <p>{t("about.p2")}</p>
+                <p>{t("about.p3")}</p>
               </div>
               <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" onClick={() => track("instagram_click")}
                 className={cn(buttonVariants({ variant: "line", size: "lg" }), "mt-5")}>
@@ -156,21 +159,21 @@ function Index() {
         <section id="preguntas" className="scroll-mt-20 border-b border-border py-14 md:py-16" aria-labelledby="faq-title">
           <div className="site-shell grid gap-8 md:grid-cols-[0.62fr_1.38fr] md:gap-12">
             <div>
-              <p className="eyebrow">Antes de empezar</p>
-              <h2 id="faq-title" className="font-display mt-3 text-4xl sm:text-5xl">Preguntas frecuentes</h2>
+              <p className="eyebrow">{t("faq.eyebrow")}</p>
+              <h2 id="faq-title" className="font-display mt-3 text-4xl sm:text-5xl">{t("faq.title")}</h2>
               <p className="mt-3 max-w-sm text-sm leading-relaxed text-muted-foreground">
-                Formatos, acceso y a quién van dirigidas estas herramientas.
+                {t("faq.description")}
               </p>
               <div className="mt-6 flex flex-col items-start gap-3 text-sm font-semibold text-muted-foreground">
                 <button type="button" onClick={openCookieSettings} className="underline underline-offset-4 hover:text-foreground">
                   Preferencias de cookies
                 </button>
-                <Link to="/privacidad" className="underline underline-offset-4 hover:text-foreground">Política de privacidad</Link>
-                <Link to="/terminos" className="underline underline-offset-4 hover:text-foreground">Términos</Link>
+                <Link to="/privacidad" className="underline underline-offset-4 hover:text-foreground">{t("privacy.link")}</Link>
+                <Link to="/terminos" className="underline underline-offset-4 hover:text-foreground">{t("terms.link")}</Link>
               </div>
             </div>
             <Accordion type="single" collapsible className="faq-list">
-              {faqs.map(([q, a]) => (
+              {getFaqs(t).map(([q, a]) => (
                 <AccordionItem key={q} value={q} className="faq-item border-b border-border">
                   <AccordionTrigger className="py-4 text-left text-sm font-semibold hover:text-primary sm:text-base">{q}</AccordionTrigger>
                   <AccordionContent className="pb-4 text-sm leading-relaxed text-muted-foreground">{a}</AccordionContent>
@@ -185,11 +188,11 @@ function Index() {
           <div className="site-shell">
             <div className="suggestion-banner flex flex-col gap-6 rounded-2xl border border-border bg-card p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
               <div>
-                <p className="eyebrow">Tus ideas cuentan</p>
-                <h2 className="font-display mt-2 text-3xl sm:text-4xl">¿Qué te gustaría que fuera más fácil?</h2>
-                <p className="mt-2 text-sm text-muted-foreground">Cuéntanos qué situaciones cotidianas te cuestan: tus ideas deciden qué creamos.</p>
+                <p className="eyebrow">{t("suggest.eyebrow")}</p>
+                <h2 className="font-display mt-2 text-3xl sm:text-4xl">{t("suggest.title")}</h2>
+                <p className="mt-2 text-sm text-muted-foreground">{t("suggest.description")}</p>
               </div>
-              <SuggestionDialog trigger={<Button variant="brand" size="xl" className="shrink-0">Sugerir una idea <ArrowUpRight aria-hidden /></Button>} />
+              <SuggestionDialog trigger={<Button variant="brand" size="xl" className="shrink-0">{t("suggest.button")} <ArrowUpRight aria-hidden /></Button>} />
             </div>
           </div>
         </section>
@@ -200,16 +203,16 @@ function Index() {
         <div className="site-shell flex flex-col gap-5 py-6 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-5">
             <Logo />
-            <span className="text-xs text-muted-foreground">Herramientas para hacer las cosas a tu manera.</span>
+            <span className="text-xs text-muted-foreground">{t("footer.tagline")}</span>
           </div>
-          <nav aria-label="Enlaces del pie de página" className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-semibold">
-            <Link to="/" hash="recursos" className="site-nav-link">Recursos</Link>
-            <Link to="/" hash="preguntas" className="site-nav-link">Preguntas frecuentes</Link>
+          <nav aria-label={t("footer.links")} className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-semibold">
+            <Link to="/" hash="recursos" className="site-nav-link">{t("nav.resources")}</Link>
+            <Link to="/" hash="preguntas" className="site-nav-link">{t("nav.faq")}</Link>
             <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" onClick={() => track("instagram_click")} className="site-nav-link">@turismoparands <ArrowUpRight className="inline size-3" aria-hidden /></a>
           </nav>
         </div>
         <div className="site-shell border-t border-border py-4 text-[11px] text-muted-foreground">
-          © 2026 Recursos para NDs · Un proyecto de Turismo para NDs
+          {t("footer.copyright")}
         </div>
       </footer>
     </div>
