@@ -19,6 +19,7 @@ export function openCookieSettings(): void {
 }
 
 export function CookieBanner() {
+  const { t } = useI18n();
   const [visible, setVisible] = useState(false);
   const [configuring, setConfiguring] = useState(false);
   const [allowAds, setAllowAds] = useState(false);
