@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
-import type { Product } from "@/data/catalog";
+import type { Category, Product } from "@/data/catalog";
 
 export type Locale = "es" | "en" | "pt-BR" | "pt-PT" | "fr";
 type MessageSet = Record<string, string>;
@@ -139,8 +139,8 @@ const messages: Record<"es" | "en" | "pt" | "fr", MessageSet> = {
     "error.loadDetail": "Ha ocurrido un error. Puedes intentarlo de nuevo o volver al inicio.",
     "error.retry": "Intentar de nuevo",
     "error.home": "Ir al inicio",
-    "privacy.languageNote": "Esta traducción se ofrece para facilitar la lectura. La política original está redactada en español; si hubiera alguna diferencia de interpretación, prevalecerá esa versión. La información no sustituye una revisión legal para tu país.",
-    "terms.languageNote": "Esta traducción se ofrece para facilitar la lectura. La versión original en español prevalece si existe alguna diferencia de interpretación. Los términos definitivos se publicarán antes de abrir las ventas.",
+    "privacy.languageNote": "Esta es la versión original en español. Las traducciones a otros idiomas se ofrecen para facilitar la lectura; si existiera alguna diferencia de interpretación, prevalecerá este texto. Esta política no sustituye una revisión legal para otros países.",
+    "terms.languageNote": "Esta es la versión original en español. Las traducciones a otros idiomas se ofrecen para facilitar la lectura; si existiera alguna diferencia de interpretación, prevalecerá este texto. Los términos definitivos se publicarán antes de abrir las ventas.",
     "privacy.title": "Política de privacidad",
     "privacy.updated": "Última actualización: 22 de diciembre de 2026",
     "privacy.s1": "1. Quién gestiona los datos",
@@ -774,10 +774,11 @@ export function localizeProduct(product: Product, locale: Locale) {
   };
 }
 
-export function localizeCategory(category: { slug: string; name: string; description: string }, locale: Locale) {
+export function localizeCategory(category: Category, locale: Locale): Category {
   if (locale === "es") return category;
   const language = locale === "pt-BR" || locale === "pt-PT" ? "pt" : locale;
-  return categoryTranslations[category.slug]?.[language] ?? category;
+  const translated = categoryTranslations[category.slug]?.[language];
+  return translated ? { ...category, ...translated } : category;
 }
 
 function detectLocale(): Locale {
@@ -812,7 +813,7 @@ type I18nContextValue = {
   setLocale: (locale: Locale) => void;
   t: (key: string) => string;
   product: (value: Product) => Product;
-  category: (value: { slug: string; name: string; description: string }) => { slug: string; name: string; description: string };
+  category: (value: Category) => Category;
 };
 
 const I18nContext = createContext<I18nContextValue | null>(null);
