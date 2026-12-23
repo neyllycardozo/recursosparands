@@ -41,6 +41,15 @@ export const Route = createFileRoute("/api/early-access")({
         const recurso = typeof data.recurso === "string" ? data.recurso.trim() : "";
         const correo = typeof data.correo === "string" ? data.correo.trim().toLowerCase() : "";
         const versionAviso = typeof data.versionAviso === "string" ? data.versionAviso : "";
+        const website = typeof data.website === "string" ? data.website : "";
+
+        // Rechaza el envío si el campo trampa está rellenado o tiene un tipo inesperado.
+        if (
+          (data.website !== undefined && typeof data.website !== "string") ||
+          website.trim().length > 0
+        ) {
+          return Response.json({ status: "error", message: "La solicitud no es válida." }, { status: 400 });
+        }
 
         if (
           !recurso ||
@@ -64,6 +73,7 @@ export const Route = createFileRoute("/api/early-access")({
               correo,
               consentimiento: true,
               versionAviso,
+              website,
             }),
             redirect: "follow",
           });
