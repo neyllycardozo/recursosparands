@@ -1,4 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useEffect } from "react";
+import { LanguageSwitcher } from "@/components/site/LanguageSwitcher";
+import { useI18n } from "@/lib/i18n";
 
 export const Route = createFileRoute("/terminos")({
   head: () => ({
@@ -11,13 +14,30 @@ export const Route = createFileRoute("/terminos")({
       { name: "twitter:card", content: "summary" },
     ],
   }),
-  component: () => (
-    <article className="mx-auto max-w-3xl space-y-4 px-5 py-16 text-lg">
-      <p className="rounded-xl bg-accent p-4 text-sm font-semibold">Borrador provisional: los términos definitivos y la política de compra y reembolsos se publicarán antes de abrir ventas.</p>
-      <h1 className="font-display text-5xl">Términos y condiciones</h1>
-      <p>Por ahora este sitio está en etapa de prelanzamiento: no se venden productos ni se realizan cobros.</p>
-      <p>Los recursos se están preparando para el lanzamiento. Anotarte para recibir acceso anticipado es gratuito y no implica una compra. Los precios de lanzamiento se muestran en cada ficha.</p>
-      <p>Los recursos son herramientas de apoyo y no sustituyen diagnóstico, terapia ni atención profesional.</p>
-    </article>
-  ),
+  component: TermsPage,
 });
+
+function TermsPage() {
+  const { t, locale } = useI18n();
+  useEffect(() => {
+    const title = t("terms.title") + " · Recursos para NDs";
+    document.title = title;
+    document.querySelector('meta[name="description"]')?.setAttribute("content", t("terms.metaDescription"));
+    document.querySelector('meta[property="og:title"]')?.setAttribute("content", title);
+    document.querySelector('meta[property="og:description"]')?.setAttribute("content", t("terms.metaDescription"));
+  }, [locale, t]);
+  return (
+    <article className="mx-auto max-w-3xl space-y-4 px-5 py-16 text-lg">
+      <div className="flex items-center justify-between gap-4">
+        <p className="eyebrow">Recursos para NDs</p>
+        <LanguageSwitcher compact />
+      </div>
+      <h1 className="font-display text-5xl">{t("terms.title")}</h1>
+      <p className="rounded-xl bg-accent p-4 text-sm font-semibold">{t("terms.draft")}</p>
+      <p>{t("terms.p1")}</p>
+      <p>{t("terms.p2")}</p>
+      <p>{t("terms.p3")}</p>
+      <p className="border-t border-border pt-4 text-sm text-muted-foreground">{t("terms.languageNote")}</p>
+    </article>
+  );
+}

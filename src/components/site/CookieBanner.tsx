@@ -2,7 +2,6 @@ import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
 import {
-  NOTICE_TEXT,
   getRegion,
   onConsentChange,
   saveConsent,
@@ -10,6 +9,7 @@ import {
   type AdvertisingChoice,
 } from "@/lib/consent";
 import { applyConsent } from "@/lib/pixel";
+import { useI18n } from "@/lib/i18n";
 
 const OPEN_EVENT = "rpn:open-cookie-settings";
 
@@ -19,6 +19,7 @@ export function openCookieSettings(): void {
 }
 
 export function CookieBanner() {
+  const { t } = useI18n();
   const [visible, setVisible] = useState(false);
   const [configuring, setConfiguring] = useState(false);
   const [allowAds, setAllowAds] = useState(false);
@@ -61,11 +62,11 @@ export function CookieBanner() {
   return (
     <div className="pointer-events-none fixed inset-x-0 bottom-0 z-50 px-4 pb-4">
       <section
-        aria-label="Aviso de cookies"
+        aria-label={t("cookie.aria")}
         className="pointer-events-auto mx-auto max-w-3xl rounded-3xl border-2 border-foreground bg-card p-5 shadow-card sm:p-6"
       >
-        <p className="font-hand text-2xl text-primary">Tus cookies</p>
-        <p className="mt-2 text-sm text-muted-foreground">{NOTICE_TEXT}</p>
+        <p className="font-hand text-2xl text-primary">{t("cookie.title")}</p>
+        <p className="mt-2 text-sm text-muted-foreground">{t("cookie.notice")}</p>
 
         {configuring && (
           <label className="mt-4 flex items-start gap-3 rounded-2xl bg-accent p-4 text-sm">
@@ -76,18 +77,17 @@ export function CookieBanner() {
               className="mt-0.5 size-5 accent-[var(--brand-red)]"
             />
             <span>
-              <strong className="text-foreground">Medición y anuncios de Facebook.</strong> Enciende
-              la cookie de Meta Pixel para contar visitas y anotaciones a la lista de espera.
+              <strong className="text-foreground">{t("cookie.adLabel")}</strong> {t("cookie.adDescription")}
             </span>
           </label>
         )}
 
         <div className="mt-5 flex flex-wrap items-center gap-3">
           <Button type="button" variant="brand" size="xl" onClick={() => void decide("accepted")}>
-            Aceptar todas
+{t("cookie.accept")}
           </Button>
           <Button type="button" variant="sun" size="xl" onClick={() => void decide("rejected")}>
-            Rechazar
+{t("cookie.reject")}
           </Button>
           {configuring ? (
             <Button
@@ -96,7 +96,7 @@ export function CookieBanner() {
               size="xl"
               onClick={() => void decide(allowAds ? "accepted" : "rejected")}
             >
-              Guardar selección
+{t("cookie.save")}
             </Button>
           ) : (
             <button
@@ -104,14 +104,14 @@ export function CookieBanner() {
               onClick={() => setConfiguring(true)}
               className="text-sm font-semibold underline underline-offset-4 hover:text-foreground"
             >
-              Configurar cookies
+{t("cookie.configure")}
             </button>
           )}
           <Link
             to="/privacidad"
             className="text-sm font-semibold underline underline-offset-4 hover:text-foreground"
           >
-            Política de privacidad
+{t("privacy.link")}
           </Link>
         </div>
       </section>
