@@ -94,8 +94,8 @@ export function LanguageSwitcher({ compact = false }: { compact?: boolean }) {
           }
         }}
         className={[
-          "inline-flex h-9 w-[10.75rem] max-w-full items-center justify-between gap-2 rounded-full border border-border bg-card px-3 font-sans font-semibold text-foreground shadow-sm",
-          "transition-colors hover:border-muted-foreground/70 hover:bg-accent/70 hover:ring-2 hover:ring-border hover:ring-offset-1 hover:ring-offset-background",
+          "inline-flex h-9 w-[10.75rem] max-w-full items-center justify-between gap-2 rounded-full border border-gray-400 bg-card px-3 font-sans font-semibold text-foreground shadow-sm",
+          "transition-colors hover:border-gray-500 hover:bg-accent/70 hover:ring-2 hover:ring-gray-300 hover:ring-offset-1 hover:ring-offset-background",
           "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-muted-foreground/40 focus-visible:ring-offset-2 focus-visible:ring-offset-background",
           compact ? "text-xs" : "text-sm",
         ].join(" ")}
