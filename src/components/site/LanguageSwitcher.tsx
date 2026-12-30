@@ -94,10 +94,10 @@ export function LanguageSwitcher({ compact = false }: { compact?: boolean }) {
           }
         }}
         className={[
-          "inline-flex h-9 w-[10.75rem] max-w-full items-center justify-between gap-2 rounded-full border border-[#9ca3af] bg-card px-3 font-sans font-semibold text-foreground shadow-sm",
+          "inline-flex h-9 w-[10.75rem] max-w-full items-center justify-between gap-2 rounded-full border-[1.5px] border-[#9ca3af] bg-card px-3 font-sans font-semibold text-foreground shadow-sm",
           "transition-colors hover:border-[#6b7280] hover:bg-accent/70 hover:ring-2 hover:ring-[#9ca3af] hover:ring-offset-1 hover:ring-offset-background",
           "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-muted-foreground/40 focus-visible:ring-offset-2 focus-visible:ring-offset-background",
-          compact ? "text-xs" : "text-sm",
+          "text-sm",
         ].join(" ")}
       >
         <span>{selectedOption.label}</span>
@@ -109,7 +109,7 @@ export function LanguageSwitcher({ compact = false }: { compact?: boolean }) {
           id={menuId}
           role="listbox"
           aria-label={t("language.label")}
-          className="absolute right-0 top-full z-[100] mt-1.5 min-w-[10.75rem] overflow-hidden rounded-2xl border border-[#9ca3af] bg-popover p-1.5 font-sans text-popover-foreground shadow-xl"
+          className="absolute right-0 top-full z-[100] mt-1.5 min-w-[10.75rem] overflow-hidden rounded-2xl border-[1.5px] border-[#9ca3af] bg-popover p-1.5 font-sans text-popover-foreground shadow-xl"
         >
           {options.map((option) => {
             const selected = option.value === locale;
