@@ -15,6 +15,7 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 import { CookieBanner } from "@/components/site/CookieBanner";
 import { initPixel } from "@/lib/pixel";
 import { getInitialLocale, I18nProvider, useI18n, type Locale } from "@/lib/i18n";
+import { getRequestHeader } from "@tanstack/react-start/server";
 
 function NotFoundComponent() {
   return <I18nProvider><NotFoundContent /></I18nProvider>;
@@ -87,9 +88,16 @@ function ErrorContent({ error, reset }: ErrorComponentProps) {
 }
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient; initialLocale?: Locale }>()({
-  beforeLoad: ({ location }) => ({
-    initialLocale: getInitialLocale(location.search as Record<string, unknown>),
-  }),
+  beforeLoad: ({ location }) => {
+    const cookieHeader =
+      typeof window === "undefined" ? getRequestHeader("cookie") : document.cookie;
+    return {
+      initialLocale: getInitialLocale(
+        location.search as Record<string, unknown>,
+        cookieHeader,
+      ),
+    };
+  },
   head: () => ({
     meta: [
       { charSet: "utf-8" },

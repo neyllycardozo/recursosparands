@@ -881,6 +881,33 @@ export function localizeCategory(category: Category, locale: Locale): Category {
   return translated ? { ...category, ...translated } : category;
 }
 
+const LOCALE_COOKIE = "rpn_locale";
+
+function localeFromCookie(cookieHeader: string | null | undefined): Locale | null {
+  const entry = cookieHeader
+    ?.split(";")
+    .map((part) => part.trim())
+    .find((part) => part.startsWith(`${LOCALE_COOKIE}=`));
+  if (!entry) return null;
+  return normalizeLocale(entry.slice(LOCALE_COOKIE.length + 1));
+}
+
+function browserCookieLocale(): Locale | null {
+  if (typeof document === "undefined") return null;
+  return localeFromCookie(document.cookie);
+}
+
+function persistLocale(locale: Locale): void {
+  if (typeof window === "undefined") return;
+  try {
+    window.localStorage.setItem("rpn:locale", locale);
+  } catch {
+    // The cookie still preserves the preference if localStorage is unavailable.
+  }
+  const secure = window.location.protocol === "https:" ? "; Secure" : "";
+  document.cookie = `${LOCALE_COOKIE}=${locale}; Path=/; Max-Age=31536000; SameSite=Lax${secure}`;
+}
+
 export function normalizeLocale(value: string | null): Locale | null {
   if (!value) return null;
   const normalized = value.toLowerCase();
@@ -892,16 +919,21 @@ export function normalizeLocale(value: string | null): Locale | null {
   return null;
 }
 
-/** Resolve the language from the request URL so SSR can render it before hydration. */
-export function getInitialLocale(search: Record<string, unknown>): Locale {
+/** Resolve language from the URL or request cookie so SSR can render it before hydration. */
+export function getInitialLocale(
+  search: Record<string, unknown>,
+  cookieHeader?: string | null,
+): Locale {
   const queryLocale = normalizeLocale(typeof search.lang === "string" ? search.lang : null);
-  return queryLocale ?? "es";
+  return queryLocale ?? localeFromCookie(cookieHeader) ?? "es";
 }
 
 function detectLocale(): Locale {
   if (typeof window === "undefined") return "es";
   const queryLocale = normalizeLocale(new URLSearchParams(window.location.search).get("lang"));
   if (queryLocale) return queryLocale;
+  const cookieLocale = browserCookieLocale();
+  if (cookieLocale) return cookieLocale;
   try {
     const savedLocale = normalizeLocale(window.localStorage.getItem("rpn:locale"));
     if (savedLocale) return savedLocale;
@@ -931,11 +963,7 @@ export function I18nProvider({ children, initialLocale = "es" }: { children: Rea
   useEffect(() => {
     const detected = detectLocale();
     setLocaleState(detected);
-    try {
-      window.localStorage.setItem("rpn:locale", detected);
-    } catch {
-      // The detected language remains active for this visit.
-    }
+    persistLocale(detected);
   }, []);
 
   useEffect(() => {
@@ -944,11 +972,7 @@ export function I18nProvider({ children, initialLocale = "es" }: { children: Rea
 
   const setLocale = useCallback((nextLocale: Locale) => {
     setLocaleState(nextLocale);
-    try {
-      window.localStorage.setItem("rpn:locale", nextLocale);
-    } catch {
-      // The selection remains active for the current session.
-    }
+    persistLocale(nextLocale);
     const url = new URL(window.location.href);
     url.searchParams.set("lang", nextLocale);
     window.history.replaceState(window.history.state, "", url);
