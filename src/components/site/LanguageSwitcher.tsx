@@ -27,7 +27,7 @@ export function LanguageSwitcher({ compact = false }: { compact?: boolean }) {
         <SelectTrigger
           aria-labelledby="language-switcher-label"
           className={[
-            "w-[10.75rem] max-w-full rounded-full border-border bg-card px-3 font-sans font-semibold text-foreground shadow-sm",
+            "w-[10.75rem] max-w-full rounded-full border border-transparent bg-card px-3 font-sans font-semibold text-foreground shadow-sm",
             "transition-colors hover:border-border hover:bg-accent/70",
             "focus:ring-2 focus:ring-muted-foreground/40 focus:ring-offset-2 focus:ring-offset-background",
             "[&>svg]:text-primary [&>svg]:opacity-90",
