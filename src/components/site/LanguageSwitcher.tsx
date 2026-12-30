@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from "react";
 import { Check, ChevronDown } from "lucide-react";
 import { useI18n, type Locale } from "@/lib/i18n";
 
@@ -55,7 +55,7 @@ export function LanguageSwitcher({ compact = false }: { compact?: boolean }) {
     triggerRef.current?.focus();
   };
 
-  const handleOptionKeyDown = (event: React.KeyboardEvent<HTMLButtonElement>) => {
+  const handleOptionKeyDown = (event: ReactKeyboardEvent<HTMLButtonElement>) => {
     const items = Array.from(
       rootRef.current?.querySelectorAll<HTMLButtonElement>("[data-language-option]") ?? [],
     );
