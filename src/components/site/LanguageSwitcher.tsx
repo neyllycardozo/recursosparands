@@ -29,7 +29,7 @@ export function LanguageSwitcher({ compact = false }: { compact?: boolean }) {
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         setOpen(false);
-        triggerRef.current?.focus();
+        triggerRef.current?.focus({ preventScroll: true });
       }
     };
 
@@ -52,7 +52,7 @@ export function LanguageSwitcher({ compact = false }: { compact?: boolean }) {
   const chooseLanguage = (value: Locale) => {
     setLocale(value);
     setOpen(false);
-    triggerRef.current?.focus();
+    triggerRef.current?.focus({ preventScroll: true });
   };
 
   const handleOptionKeyDown = (event: ReactKeyboardEvent<HTMLButtonElement>) => {

@@ -973,9 +973,6 @@ export function I18nProvider({ children, initialLocale = "es" }: { children: Rea
   const setLocale = useCallback((nextLocale: Locale) => {
     setLocaleState(nextLocale);
     persistLocale(nextLocale);
-    const url = new URL(window.location.href);
-    url.searchParams.set("lang", nextLocale);
-    window.history.replaceState(window.history.state, "", url);
     document.documentElement.lang = nextLocale;
   }, []);
 
