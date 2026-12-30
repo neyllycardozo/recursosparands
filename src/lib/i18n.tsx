@@ -949,7 +949,6 @@ function detectLocale(): Locale {
 
 type I18nContextValue = {
   locale: Locale;
-  ready: boolean;
   setLocale: (locale: Locale) => void;
   t: (key: string) => string;
   product: (value: Product) => Product;
@@ -960,23 +959,11 @@ const I18nContext = createContext<I18nContextValue | null>(null);
 
 export function I18nProvider({ children, initialLocale = "es" }: { children: ReactNode; initialLocale?: Locale }) {
   const [locale, setLocaleState] = useState<Locale>(initialLocale);
-  // Spanish is the default language, so it can render immediately. Other
-  // locales start with the neutral skeleton while the saved language loads.
-  const [ready, setReady] = useState(initialLocale === "es");
 
   useEffect(() => {
     const detected = detectLocale();
     setLocaleState(detected);
     persistLocale(detected);
-
-    if (detected === "es") {
-      setReady(true);
-      return;
-    }
-
-    setReady(false);
-    const timer = window.setTimeout(() => setReady(true), 1500);
-    return () => window.clearTimeout(timer);
   }, []);
 
   useEffect(() => {
@@ -991,12 +978,11 @@ export function I18nProvider({ children, initialLocale = "es" }: { children: Rea
 
   const value = useMemo<I18nContextValue>(() => ({
     locale,
-    ready,
     setLocale,
     t: (key) => getText(locale, key),
     product: (item) => localizeProduct(item, locale),
-    category: (item) => localizeCategory(item, locale),
-  }), [locale, ready, setLocale]);
+    category: (value) => localizeCategory(value, locale),
+  }), [locale, setLocale]);
 
   return <I18nContext.Provider value={value}>{children}</I18nContext.Provider>;
 }
