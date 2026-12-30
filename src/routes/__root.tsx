@@ -98,6 +98,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient; init
       ),
     };
   },
+  // The rendered HTML depends on the visitor's language cookie; never serve a cached
+  // document rendered for a different language.
+  headers: () => ({
+    "Cache-Control": "private, no-store",
+    Vary: "Cookie",
+  }),
   head: () => ({
     meta: [
       { charSet: "utf-8" },
