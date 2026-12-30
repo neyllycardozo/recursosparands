@@ -881,28 +881,35 @@ export function localizeCategory(category: Category, locale: Locale): Category {
   return translated ? { ...category, ...translated } : category;
 }
 
+export function normalizeLocale(value: string | null): Locale | null {
+  if (!value) return null;
+  const normalized = value.toLowerCase();
+  if (normalized === "es" || normalized.startsWith("es-")) return "es";
+  if (normalized === "en" || normalized.startsWith("en-")) return "en";
+  if (normalized === "fr" || normalized.startsWith("fr-")) return "fr";
+  if (normalized === "pt-pt" || normalized.startsWith("pt-pt-")) return "pt-PT";
+  if (normalized === "pt" || normalized.startsWith("pt-")) return "pt-BR";
+  return null;
+}
+
+/** Resolve the language from the request URL so SSR can render it before hydration. */
+export function getInitialLocale(search: Record<string, unknown>): Locale {
+  const queryLocale = normalizeLocale(typeof search.lang === "string" ? search.lang : null);
+  return queryLocale ?? "es";
+}
+
 function detectLocale(): Locale {
   if (typeof window === "undefined") return "es";
-  const supported = (value: string | null): Locale | null => {
-    if (!value) return null;
-    const normalized = value.toLowerCase();
-    if (normalized === "es" || normalized.startsWith("es-")) return "es";
-    if (normalized === "en" || normalized.startsWith("en-")) return "en";
-    if (normalized === "fr" || normalized.startsWith("fr-")) return "fr";
-    if (normalized === "pt-pt" || normalized.startsWith("pt-pt-")) return "pt-PT";
-    if (normalized === "pt" || normalized.startsWith("pt-")) return "pt-BR";
-    return null;
-  };
-  const queryLocale = supported(new URLSearchParams(window.location.search).get("lang"));
+  const queryLocale = normalizeLocale(new URLSearchParams(window.location.search).get("lang"));
   if (queryLocale) return queryLocale;
   try {
-    const savedLocale = supported(window.localStorage.getItem("rpn:locale"));
+    const savedLocale = normalizeLocale(window.localStorage.getItem("rpn:locale"));
     if (savedLocale) return savedLocale;
   } catch {
     // Storage may be unavailable; browser language detection still works.
   }
   for (const language of navigator.languages?.length ? navigator.languages : [navigator.language]) {
-    const match = supported(language);
+    const match = normalizeLocale(language);
     if (match) return match;
   }
   return "es";
@@ -918,8 +925,8 @@ type I18nContextValue = {
 
 const I18nContext = createContext<I18nContextValue | null>(null);
 
-export function I18nProvider({ children }: { children: ReactNode }) {
-  const [locale, setLocaleState] = useState<Locale>("es");
+export function I18nProvider({ children, initialLocale = "es" }: { children: ReactNode; initialLocale?: Locale }) {
+  const [locale, setLocaleState] = useState<Locale>(initialLocale);
 
   useEffect(() => {
     const detected = detectLocale();

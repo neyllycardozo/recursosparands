@@ -14,9 +14,13 @@ import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { CookieBanner } from "@/components/site/CookieBanner";
 import { initPixel } from "@/lib/pixel";
-import { I18nProvider, useI18n } from "@/lib/i18n";
+import { getInitialLocale, I18nProvider, useI18n, type Locale } from "@/lib/i18n";
 
 function NotFoundComponent() {
+  return <I18nProvider><NotFoundContent /></I18nProvider>;
+}
+
+function NotFoundContent() {
   const { t } = useI18n();
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
@@ -39,7 +43,11 @@ function NotFoundComponent() {
   );
 }
 
-function ErrorComponent({ error, reset }: ErrorComponentProps) {
+function ErrorComponent(props: ErrorComponentProps) {
+  return <I18nProvider><ErrorContent {...props} /></I18nProvider>;
+}
+
+function ErrorContent({ error, reset }: ErrorComponentProps) {
   const { t } = useI18n();
   console.error(error);
   const router = useRouter();
@@ -78,7 +86,10 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
   );
 }
 
-export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
+export const Route = createRootRouteWithContext<{ queryClient: QueryClient; initialLocale?: Locale }>()({
+  beforeLoad: ({ location }) => ({
+    initialLocale: getInitialLocale(location.search as Record<string, unknown>),
+  }),
   head: () => ({
     meta: [
       { charSet: "utf-8" },
@@ -116,7 +127,7 @@ function RootShell({ children }: { children: ReactNode }) {
         <HeadContent />
       </head>
       <body>
-        <I18nProvider>{children}</I18nProvider>
+        {children}
         <Scripts />
       </body>
     </html>
@@ -124,7 +135,8 @@ function RootShell({ children }: { children: ReactNode }) {
 }
 
 function RootComponent() {
-  return <RootContent />;
+  const { initialLocale } = Route.useRouteContext();
+  return <I18nProvider initialLocale={initialLocale}><RootContent /></I18nProvider>;
 }
 
 function RootContent() {
