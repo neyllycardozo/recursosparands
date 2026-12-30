@@ -12,7 +12,6 @@ import { LanguageSwitcher } from "@/components/site/LanguageSwitcher";
 import { useI18n } from "@/lib/i18n";
 import { openCookieSettings } from "@/components/site/CookieBanner";
 import { products, INSTAGRAM_URL } from "@/data/catalog";
-import { track } from "@/lib/leads";
 import { cn } from "@/lib/utils";
 
 const TITLE = "Recursos para NDs · Herramientas para una vida que funcione contigo";
@@ -81,7 +80,7 @@ function Index() {
                 {t("hero.description")}
               </p>
               <div className="mt-7 flex flex-wrap gap-3">
-                <Link to="/" hash="recursos" onClick={() => track("hero_explore")} className={buttonVariants({ variant: "line", size: "xl" })}>
+                <Link to="/" hash="recursos" className={buttonVariants({ variant: "line", size: "xl" })}>
                   {t("nav.explore")} <ArrowDown aria-hidden />
                 </Link>
                 <NeedFinder trigger={<Button variant="soft" size="xl"><Compass aria-hidden /> {t("hero.finder")}</Button>} />
@@ -155,7 +154,7 @@ function Index() {
                 <p>{t("about.p2")}</p>
                 <p>{t("about.p3")}</p>
               </div>
-              <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" onClick={() => track("instagram_click")}
+              <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer"
                 className={cn(buttonVariants({ variant: "line", size: "lg" }), "mt-5")}>
                 {t("about.follow")} <ArrowUpRight aria-hidden />
               </a>
@@ -216,7 +215,7 @@ function Index() {
           <nav aria-label={t("footer.links")} className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-semibold">
             <Link to="/" hash="recursos" className="site-nav-link">{t("nav.resources")}</Link>
             <Link to="/" hash="preguntas" className="site-nav-link">{t("nav.faq")}</Link>
-            <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" onClick={() => track("instagram_click")} className="site-nav-link">@turismoparands <ArrowUpRight className="inline size-3" aria-hidden /></a>
+            <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className="site-nav-link">@turismoparands <ArrowUpRight className="inline size-3" aria-hidden /></a>
           </nav>
         </div>
         <div className="site-shell border-t border-border py-4 text-[11px] text-muted-foreground">

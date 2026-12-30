@@ -2,7 +2,6 @@ import { useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { Menu, X } from "lucide-react";
 import { Button, buttonVariants } from "@/components/ui/button";
-import { track } from "@/lib/leads";
 import { cn } from "@/lib/utils";
 
 const links = [
@@ -38,7 +37,7 @@ export function SiteHeader() {
               {l.label}
             </Link>
           ))}
-          <Link to="/" hash="recursos" onClick={() => track("nav_explore")} className={buttonVariants({ variant: "ivory", size: "default" })}>
+          <Link to="/" hash="recursos" className={buttonVariants({ variant: "ivory", size: "default" })}>
             Explorar recursos
           </Link>
         </nav>
@@ -66,7 +65,7 @@ export function SiteHeader() {
               </li>
             ))}
             <li>
-              <Link to="/" hash="recursos" onClick={() => { setOpen(false); track("nav_explore"); }} className={cn(buttonVariants({ variant: "ivory", size: "xl" }), "w-full")}>
+              <Link to="/" hash="recursos" onClick={() => setOpen(false) className={cn(buttonVariants({ variant: "ivory", size: "xl" }), "w-full")}>
                 Explorar recursos
               </Link>
             </li>

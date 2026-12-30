@@ -3,7 +3,6 @@ import { ArrowRight, FileText } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { getCategory, type Product } from "@/data/catalog";
 import { ProductPrice } from "@/components/site/ProductPrice";
-import { track } from "@/lib/leads";
 import { cn } from "@/lib/utils";
 import { useI18n } from "@/lib/i18n";
 
@@ -36,7 +35,6 @@ export function ProductCard({ product }: { product: Product }) {
         <Link
           to="/recursos/$slug"
           params={{ slug: product.slug }}
-          onClick={() => track("product_cta", product.slug)}
           className={cn(buttonVariants({ variant: product.status === "available" ? "brand" : "line", size: "lg" }), "mt-1 w-full whitespace-normal px-3 text-xs")}
         >
           {cta} <ArrowRight aria-hidden />

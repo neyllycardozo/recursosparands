@@ -4,7 +4,6 @@ import { ArrowRight } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { categories, products } from "@/data/catalog";
-import { track } from "@/lib/leads";
 import { cn } from "@/lib/utils";
 import { useI18n } from "@/lib/i18n";
 
@@ -16,7 +15,7 @@ export function NeedFinder({ trigger }: { trigger: ReactNode }) {
   const matches = products.filter((p) => p.category === picked);
 
   return (
-    <Dialog open={open} onOpenChange={(o) => { setOpen(o); if (o) track("open_need_finder"); else setPicked(null); }}>
+    <Dialog open={open} onOpenChange={(o) => { setOpen(o); if (!o) setPicked(null); }}>
       <DialogTrigger asChild>{trigger}</DialogTrigger>
       <DialogContent className="rounded-3xl bg-card sm:max-w-xl">
         <DialogHeader>
@@ -30,7 +29,7 @@ export function NeedFinder({ trigger }: { trigger: ReactNode }) {
               type="button"
               role="radio"
               aria-checked={picked === c.slug}
-              onClick={() => { setPicked(c.slug); track("need_pick", c.slug); }}
+              onClick={() => setPicked(c.slug)}
               className={cn(
                 "flex items-center gap-3 rounded-2xl border-2 p-3 text-left text-sm font-semibold transition-colors",
                 picked === c.slug ? "border-foreground bg-accent" : "border-border hover:border-foreground",

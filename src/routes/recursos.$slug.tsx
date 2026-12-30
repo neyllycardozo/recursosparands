@@ -5,7 +5,6 @@ import { WaitlistForm } from "@/components/site/WaitlistForm";
 import { getCategory, getProduct } from "@/data/catalog";
 import { ProductPrice } from "@/components/site/ProductPrice";
 import { BackgroundBulbs } from "@/components/site/BackgroundBulbs";
-import { track } from "@/lib/leads";
 import { useI18n } from "@/lib/i18n";
 import { LanguageSwitcher } from "@/components/site/LanguageSwitcher";
 
@@ -53,10 +52,6 @@ function ProductPage() {
   const rawCategory = getCategory(p.category);
   const cat = rawCategory ? category(rawCategory) : undefined;
   const isAvailable = p.status === "available";
-
-  useEffect(() => {
-    track("product_view", sourceProduct.slug);
-  }, [sourceProduct.slug]);
 
   useEffect(() => {
     const title = `${p.name} · Recursos para NDs`;
