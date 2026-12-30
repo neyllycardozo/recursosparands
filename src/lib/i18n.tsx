@@ -960,16 +960,22 @@ const I18nContext = createContext<I18nContextValue | null>(null);
 
 export function I18nProvider({ children, initialLocale = "es" }: { children: ReactNode; initialLocale?: Locale }) {
   const [locale, setLocaleState] = useState<Locale>(initialLocale);
-  const [ready, setReady] = useState(false);
+  // Spanish is the default language, so it can render immediately. Other
+  // locales start with the neutral skeleton while the saved language loads.
+  const [ready, setReady] = useState(initialLocale === "es");
 
   useEffect(() => {
     const detected = detectLocale();
     setLocaleState(detected);
     persistLocale(detected);
 
-    // Keep the neutral skeleton on screen long enough to avoid a flash of the
-    // default-language page before the visitor's saved language is displayed.
-    const timer = window.setTimeout(() => setReady(true), 650);
+    if (detected === "es") {
+      setReady(true);
+      return;
+    }
+
+    setReady(false);
+    const timer = window.setTimeout(() => setReady(true), 1500);
     return () => window.clearTimeout(timer);
   }, []);
 
