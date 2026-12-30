@@ -60,7 +60,7 @@ export function LanguageSwitcher({ compact = false }: { compact?: boolean }) {
         aria-controls={menuId}
         onClick={() => setOpen((current) => !current)}
         className={[
-          "inline-flex w-[10.75rem] max-w-full items-center justify-between gap-2 rounded-full border border-border bg-card px-3 font-sans font-semibold text-foreground shadow-sm",
+          "inline-flex w-[10.75rem] max-w-full items-center justify-between gap-2 rounded-full border border-gray-500 bg-card px-3 font-sans font-semibold text-foreground shadow-sm",
           "transition-colors hover:border-primary hover:bg-accent/70",
           "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-muted-foreground/40 focus-visible:ring-offset-2 focus-visible:ring-offset-background",
           compact ? "h-9 text-xs" : "h-10 text-sm",
