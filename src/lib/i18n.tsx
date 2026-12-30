@@ -966,7 +966,11 @@ export function I18nProvider({ children, initialLocale = "es" }: { children: Rea
     const detected = detectLocale();
     setLocaleState(detected);
     persistLocale(detected);
-    setReady(true);
+
+    // Keep the neutral skeleton on screen long enough to avoid a flash of the
+    // default-language page before the visitor's saved language is displayed.
+    const timer = window.setTimeout(() => setReady(true), 650);
+    return () => window.clearTimeout(timer);
   }, []);
 
   useEffect(() => {
