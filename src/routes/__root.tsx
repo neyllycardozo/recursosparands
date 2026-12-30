@@ -155,7 +155,7 @@ function RootComponent() {
 
 function RootContent() {
   const { queryClient } = Route.useRouteContext();
-  const { t } = useI18n();
+  const { t, ready } = useI18n();
 
   useEffect(() => {
     void initPixel();
@@ -163,14 +163,104 @@ function RootContent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-primary focus:px-4 focus:py-2 focus:text-primary-foreground">
-        {t("cookie.skip")}
-      </a>
-      <main id="main">
-        <Outlet />
-      </main>
-      <CookieBanner />
+      {ready ? (
+        <>
+          {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+          <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-primary focus:px-4 focus:py-2 focus:text-primary-foreground">
+            {t("cookie.skip")}
+          </a>
+          <main id="main">
+            <Outlet />
+          </main>
+          <CookieBanner />
+        </>
+      ) : (
+        <LoadingSkeleton />
+      )}
     </QueryClientProvider>
+  );
+}
+
+function LoadingSkeleton() {
+  const block = "animate-pulse rounded-md bg-muted/80";
+
+  return (
+    <div aria-hidden="true" className="min-h-screen overflow-hidden bg-background">
+      <header className="border-b border-border">
+        <div className="mx-auto flex min-h-16 max-w-6xl items-center justify-between gap-5 px-5 py-2">
+          <div className={`${block} h-11 w-28`} />
+          <div className="hidden items-center gap-6 md:flex">
+            <div className={`${block} h-3 w-16`} />
+            <div className={`${block} h-3 w-24`} />
+            <div className={`${block} h-3 w-20`} />
+          </div>
+          <div className="flex items-center gap-2">
+            <div className={`${block} h-9 w-20`} />
+            <div className={`${block} h-10 w-10 rounded-full`} />
+          </div>
+        </div>
+      </header>
+
+      <main>
+        <section className="border-b border-border">
+          <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-12 md:grid-cols-[minmax(0,1.12fr)_minmax(300px,0.88fr)] md:gap-12 md:py-16">
+            <div className="space-y-5">
+              <div className={`${block} h-3 w-36`} />
+              <div className="space-y-3">
+                <div className={`${block} h-11 w-full max-w-[34rem]`} />
+                <div className={`${block} h-11 w-4/5 max-w-[28rem]`} />
+                <div className={`${block} h-11 w-3/5 max-w-[20rem]`} />
+              </div>
+              <div className="space-y-2 pt-1">
+                <div className={`${block} h-4 w-full max-w-[31rem]`} />
+                <div className={`${block} h-4 w-11/12 max-w-[29rem]`} />
+                <div className={`${block} h-4 w-2/3 max-w-[21rem]`} />
+              </div>
+              <div className="flex flex-wrap gap-3 pt-2">
+                <div className={`${block} h-12 w-44 rounded-full`} />
+                <div className={`${block} h-12 w-48 rounded-full`} />
+              </div>
+            </div>
+            <div className={`${block} mx-auto h-[300px] w-full max-w-[470px] rounded-3xl sm:h-[340px]`} />
+          </div>
+        </section>
+
+        <section className="border-b border-border py-14 md:py-16">
+          <div className="mx-auto max-w-6xl px-5">
+            <div className="grid gap-5 md:grid-cols-2">
+              <div className="space-y-3">
+                <div className={`${block} h-3 w-40`} />
+                <div className={`${block} h-9 w-full max-w-md`} />
+                <div className={`${block} h-9 w-4/5 max-w-sm`} />
+              </div>
+              <div className="space-y-2 md:justify-self-end md:w-full md:max-w-lg">
+                <div className={`${block} h-4 w-full`} />
+                <div className={`${block} h-4 w-11/12`} />
+                <div className={`${block} h-4 w-3/5`} />
+              </div>
+            </div>
+            <div className="mt-8 grid gap-3 md:grid-cols-3">
+              {Array.from({ length: 3 }).map((_, index) => (
+                <div key={index} className={`${block} h-36 rounded-xl`} />
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="border-b border-border py-14 md:py-16">
+          <div className="mx-auto max-w-6xl px-5">
+            <div className={`${block} h-3 w-36`} />
+            <div className={`${block} mt-4 h-10 w-3/4 max-w-lg`} />
+            <div className={`${block} mt-4 h-4 w-full max-w-xl`} />
+            <div className={`${block} mt-3 h-7 w-64 rounded-full`} />
+            <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {Array.from({ length: 3 }).map((_, index) => (
+                <div key={index} className={`${block} h-72 rounded-2xl`} />
+              ))}
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
   );
 }

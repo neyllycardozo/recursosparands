@@ -949,6 +949,7 @@ function detectLocale(): Locale {
 
 type I18nContextValue = {
   locale: Locale;
+  ready: boolean;
   setLocale: (locale: Locale) => void;
   t: (key: string) => string;
   product: (value: Product) => Product;
@@ -959,11 +960,13 @@ const I18nContext = createContext<I18nContextValue | null>(null);
 
 export function I18nProvider({ children, initialLocale = "es" }: { children: ReactNode; initialLocale?: Locale }) {
   const [locale, setLocaleState] = useState<Locale>(initialLocale);
+  const [ready, setReady] = useState(false);
 
   useEffect(() => {
     const detected = detectLocale();
     setLocaleState(detected);
     persistLocale(detected);
+    setReady(true);
   }, []);
 
   useEffect(() => {
@@ -978,11 +981,12 @@ export function I18nProvider({ children, initialLocale = "es" }: { children: Rea
 
   const value = useMemo<I18nContextValue>(() => ({
     locale,
+    ready,
     setLocale,
     t: (key) => getText(locale, key),
     product: (item) => localizeProduct(item, locale),
     category: (item) => localizeCategory(item, locale),
-  }), [locale, setLocale]);
+  }), [locale, ready, setLocale]);
 
   return <I18nContext.Provider value={value}>{children}</I18nContext.Provider>;
 }
