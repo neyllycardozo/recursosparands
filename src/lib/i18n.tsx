@@ -882,6 +882,7 @@ export function localizeCategory(category: Category, locale: Locale): Category {
 }
 
 const LOCALE_COOKIE = "rpn_locale";
+const LOCALE_CHOICE_COOKIE = "rpn_locale_choice";
 
 function localeFromCookie(cookieHeader: string | null | undefined): Locale | null {
   const entry = cookieHeader
@@ -892,12 +893,18 @@ function localeFromCookie(cookieHeader: string | null | undefined): Locale | nul
   return normalizeLocale(entry.slice(LOCALE_COOKIE.length + 1));
 }
 
+function hasExplicitLocaleChoice(cookieHeader: string | null | undefined): boolean {
+  return cookieHeader
+    ?.split(";")
+    .some((part) => part.trim() === `${LOCALE_CHOICE_COOKIE}=1`) ?? false;
+}
+
 function browserCookieLocale(): Locale | null {
-  if (typeof document === "undefined") return null;
+  if (typeof document === "undefined" || !hasExplicitLocaleChoice(document.cookie)) return null;
   return localeFromCookie(document.cookie);
 }
 
-function persistLocale(locale: Locale): void {
+function persistLocale(locale: Locale, explicitChoice = false): void {
   if (typeof window === "undefined") return;
   try {
     window.localStorage.setItem("rpn:locale", locale);
@@ -905,7 +912,11 @@ function persistLocale(locale: Locale): void {
     // The cookie still preserves the preference if localStorage is unavailable.
   }
   const secure = window.location.protocol === "https:" ? "; Secure" : "";
-  document.cookie = `${LOCALE_COOKIE}=${locale}; Path=/; Max-Age=31536000; SameSite=Lax${secure}`;
+  const cookieOptions = `Path=/; Max-Age=31536000; SameSite=Lax${secure}`;
+  document.cookie = `${LOCALE_COOKIE}=${locale}; ${cookieOptions}`;
+  if (explicitChoice) {
+    document.cookie = `${LOCALE_CHOICE_COOKIE}=1; ${cookieOptions}`;
+  }
 }
 
 export function normalizeLocale(value: string | null): Locale | null {
@@ -919,32 +930,23 @@ export function normalizeLocale(value: string | null): Locale | null {
   return null;
 }
 
-/** Resolve language from the URL or request cookie so SSR can render it before hydration. */
+/** Use Spanish by default. Only a language explicitly chosen in the site is remembered. */
 export function getInitialLocale(
   search: Record<string, unknown>,
   cookieHeader?: string | null,
 ): Locale {
   const queryLocale = normalizeLocale(typeof search.lang === "string" ? search.lang : null);
-  return queryLocale ?? localeFromCookie(cookieHeader) ?? "es";
+  const savedChoice = hasExplicitLocaleChoice(cookieHeader)
+    ? localeFromCookie(cookieHeader)
+    : null;
+  return queryLocale ?? savedChoice ?? "es";
 }
 
 function detectLocale(): Locale {
   if (typeof window === "undefined") return "es";
   const queryLocale = normalizeLocale(new URLSearchParams(window.location.search).get("lang"));
   if (queryLocale) return queryLocale;
-  const cookieLocale = browserCookieLocale();
-  if (cookieLocale) return cookieLocale;
-  try {
-    const savedLocale = normalizeLocale(window.localStorage.getItem("rpn:locale"));
-    if (savedLocale) return savedLocale;
-  } catch {
-    // Storage may be unavailable; browser language detection still works.
-  }
-  for (const language of navigator.languages?.length ? navigator.languages : [navigator.language]) {
-    const match = normalizeLocale(language);
-    if (match) return match;
-  }
-  return "es";
+  return browserCookieLocale() ?? "es";
 }
 
 type I18nContextValue = {
@@ -972,7 +974,7 @@ export function I18nProvider({ children, initialLocale = "es" }: { children: Rea
 
   const setLocale = useCallback((nextLocale: Locale) => {
     setLocaleState(nextLocale);
-    persistLocale(nextLocale);
+    persistLocale(nextLocale, true);
     document.documentElement.lang = nextLocale;
   }, []);
 
